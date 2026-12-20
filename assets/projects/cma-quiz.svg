@@ -36,6 +36,6 @@
     <text x="38" y="186" class="sv" fill="#a78bfa">8</text><text x="38" y="203" class="sl">feature modules</text><text x="162" y="186" class="sv" fill="#a78bfa">3</text><text x="162" y="203" class="sl">user roles</text><text x="286" y="186" class="sv" fill="#a78bfa">~12k</text><text x="286" y="203" class="sl">lines of code</text>
     <rect x="38.0" y="218" width="46.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="61.0" y="232" text-anchor="middle" class="ch">React</text><rect x="90.0" y="218" width="78.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="129.0" y="232" text-anchor="middle" class="ch">TypeScript</text><rect x="174.0" y="218" width="58.8" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="203.4" y="232" text-anchor="middle" class="ch">Node.js</text><rect x="238.8" y="218" width="58.8" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="268.2" y="232" text-anchor="middle" class="ch">Express</text><rect x="303.6" y="218" width="78.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="342.6" y="232" text-anchor="middle" class="ch">PostgreSQL</text>
   </g>
-  <text x="38" y="268" class="ft">3 commits · updated Nov 2026</text>
+  <text x="38" y="268" class="ft">2 commits · updated Dec 2026</text>
   <text x="408" y="268" text-anchor="end" class="go" fill="#a78bfa">View repo →</text>
 </svg>
