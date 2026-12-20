@@ -8,7 +8,7 @@
 </picture>
 
 <a href="https://github.com/architjoke">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=00C2A8&center=true&vCenter=true&width=700&lines=Shipping+AI-powered+products+end+to+end;FastAPI+%C2%B7+Node%2FTypeScript+%C2%B7+PostgreSQL+%C2%B7+PyTorch;AI+Engineer+Intern+%40+MSG+Technologies;Open+to+SDE+%2F+AI+Engineer+roles+in+India" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=00C2A8&center=true&vCenter=true&width=700&lines=Shipping+AI-powered+products+end+to+end;AI+Engineer+Intern+%40+MSG+Technologies;~60k+lines+%C2%B7+400%2B+tests+in+my+biggest+build;Open+to+SDE+%2F+AI+Engineer+roles+in+India" alt="Typing SVG" />
 </a>
 
 <br/><br/>
