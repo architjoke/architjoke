@@ -15,6 +15,10 @@
 [![LeetCode](https://img.shields.io/badge/LeetCode-0f172a?style=for-the-badge&logo=leetcode&logoColor=FFA116)](https://leetcode.com/u/architgupta147/)
 ![Profile views](https://komarev.com/ghpvc/?username=architjoke&style=for-the-badge&color=00c2a8&label=PROFILE+VIEWS)
 
+<br/>
+
+<sub><b><a href="#-about">About</a> &nbsp;·&nbsp; <a href="#-contributions-in-3d">Contributions</a> &nbsp;·&nbsp; <a href="#-currently-building">Building</a> &nbsp;·&nbsp; <a href="#-featured-projects">Projects</a> &nbsp;·&nbsp; <a href="#-ai-native-workflow">AI Workflow</a> &nbsp;·&nbsp; <a href="#-tech-stack">Stack</a> &nbsp;·&nbsp; <a href="#-hackathons--recognition">Hackathons</a> &nbsp;·&nbsp; <a href="#-lets-build-something">Contact</a></b></sub>
+
 </div>
 
 <br/>
@@ -32,6 +36,19 @@
 I build backends and put AI inside real products. At **MSG Technologies** I'm an AI Engineer Intern working on client systems end to end: schema design, REST APIs, document-processing pipelines, ML features, and production code that goes through PRs into live projects. Before that I built ML and computer-vision projects, and I do hackathons for fun.
 
 I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own the architecture, the tests and every diff that gets merged.
+
+## 📈 Contributions in 3D
+
+<div align="center">
+
+<img src="./assets/skyline.svg" alt="3D contribution skyline: every day of the last 12 months as a tower, with contributions this year, streaks, best day and a breakdown of commits, pull requests, reviews and issues. Includes private work and matches the GitHub contribution graph." width="100%" />
+
+</div>
+
+<!--ACTIVITY:START-->
+<!--ACTIVITY:END-->
+
+<p align="center"><sub>🤖 Rebuilt every 6 hours by a GitHub Action from the GitHub and LeetCode APIs, private contributions included.</sub></p>
 
 ## 🔥 Currently Building
 
@@ -144,26 +161,39 @@ I don't just use AI tools, I run a workflow around them.
 
 > The result: I can ramp up on an unfamiliar stack in hours (CarbonX was built in 24) without losing control of quality.
 
-## 🛠️ Tech Stack
+## 🧰 Tech Stack
 
 <div align="center">
-
-**Languages**<br/>
-<img src="https://skillicons.dev/icons?i=py,ts,js,cpp,sql&theme=dark" alt="languages" /><br/><br/>
-**Backend & Data**<br/>
-<img src="https://skillicons.dev/icons?i=nodejs,express,fastapi,flask,postgres,mysql,aws&theme=dark" alt="backend" /><br/><br/>
-**AI / ML / CV**<br/>
-<img src="https://skillicons.dev/icons?i=pytorch,tensorflow,sklearn,opencv,pandas,numpy&theme=dark" alt="ml" /><br/><br/>
-**Tools**<br/>
-<img src="https://skillicons.dev/icons?i=git,github,docker,vscode,linux&theme=dark" alt="tools" />
-
+<table>
+  <tr>
+    <td align="center" width="170"><b>💻 Languages</b></td>
+    <td><img src="https://skillicons.dev/icons?i=py,ts,js,cpp&theme=dark" alt="Python, TypeScript, JavaScript, C++" height="44" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>⚙️ Backend & APIs</b></td>
+    <td><img src="https://skillicons.dev/icons?i=fastapi,nodejs,express,flask&theme=dark" alt="FastAPI, Node.js, Express, Flask" height="44" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>🗄️ Data & Cloud</b></td>
+    <td><img src="https://skillicons.dev/icons?i=postgres,mysql,aws&theme=dark" alt="PostgreSQL, MySQL, AWS" height="44" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>🧠 AI / ML / CV</b></td>
+    <td><img src="https://skillicons.dev/icons?i=pytorch,tensorflow,sklearn,opencv&theme=dark" alt="PyTorch, TensorFlow, scikit-learn, OpenCV" height="44" />
+    <br/><img src="https://img.shields.io/badge/YOLOv8-0f172a?style=flat-square&logo=ultralytics&logoColor=00c2a8" alt="YOLOv8" /> <img src="https://img.shields.io/badge/Pandas-0f172a?style=flat-square&logo=pandas&logoColor=00c2a8" alt="Pandas" /> <img src="https://img.shields.io/badge/NumPy-0f172a?style=flat-square&logo=numpy&logoColor=00c2a8" alt="NumPy" /> <img src="https://img.shields.io/badge/XGBoost-0f172a?style=flat-square&logoColor=00c2a8" alt="XGBoost" /> <img src="https://img.shields.io/badge/Jupyter-0f172a?style=flat-square&logo=jupyter&logoColor=00c2a8" alt="Jupyter" /> <img src="https://img.shields.io/badge/SQL-0f172a?style=flat-square&logo=postgresql&logoColor=00c2a8" alt="SQL" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>🚢 Tools & DevOps</b></td>
+    <td><img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,linux,vscode&theme=dark" alt="Git, GitHub, GitHub Actions, Docker, Linux, VS Code" height="44" /></td>
+  </tr>
+</table>
 </div>
 
-## 📊 Top Languages
+<br/>
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=architjoke&layout=compact&theme=tokyonight&hide_border=true&bg_color=0f172a&title_color=00c2a8&langs_count=8" alt="Top languages" />
+<img src="./assets/languages.svg" alt="3D bar chart of the languages across my repositories, updated automatically" width="100%" />
 
 </div>
 
@@ -171,7 +201,7 @@ I don't just use AI tools, I run a workflow around them.
 
 <div align="center">
 
-<img src="./assets/hackathons.svg" alt="Hackathon record: Top 50 at RIDEhack '24 and '25, Top 8% (200 of 2,600+ teams) at Unstoppable Hackathon LNMIIT, 5+ national hackathons and challenges including Amazon ML Challenge and IIT Madras" width="100%" />
+<img src="./assets/hackathons.svg" alt="Hackathon record: Top 50 at RIDEhack '24 and '25, Top 8% (200 of 2,600+ teams) at Unstoppable Hackathon LNMIIT, 10+ national hackathons and challenges including Amazon ML Challenge and IIT Madras" width="100%" />
 
 </div>
 

@@ -55,7 +55,7 @@
   <g class="pop" style="animation-delay:.3s">
     <rect x="604" y="108" width="266" height="170" rx="18" fill="url(#card)" stroke="#1e3a4a"/>
     <text x="737" y="140" text-anchor="middle" class="lab">NATIONAL STAGE</text>
-    <text x="737" y="205" text-anchor="middle" class="big" filter="url(#glow)">5+</text>
+    <text x="737" y="205" text-anchor="middle" class="big" filter="url(#glow)">10+</text>
     <text x="737" y="238" text-anchor="middle" class="sub">hackathons &amp;</text>
     <text x="737" y="258" text-anchor="middle" class="sub">challenges competed in</text>
   </g>

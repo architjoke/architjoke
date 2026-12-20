@@ -1,81 +1,143 @@
 #!/usr/bin/env python3
 """
-Refreshes assets/stats-strip.svg with live numbers from GitHub and LeetCode.
+Regenerates every live graphic in the profile README.
 
-- Live:   LeetCode problems solved, merged pull requests
-- Manual: edit data/profile.json (modules, hackathons, CGPA, certs)
-- If an API call fails, the last good value from data/cache.json is kept,
-  so the card never breaks.
+  assets/hero.svg          3D hero banner (static, rebuilt for consistency)
+  assets/stats-strip.svg   3D stat tiles (LeetCode, contributions, manual values)
+  assets/skyline.svg       3D contribution skyline, same numbers as the green graph
+  assets/languages.svg     3D language bars from your repositories
+  README.md                the block between <!--ACTIVITY:START--> and <!--ACTIVITY:END-->
+
+Data sources
+  PROFILE_TOKEN (classic PAT, read:user)  -> includes private contributions, like your graph
+  GITHUB_TOKEN  (Actions default)          -> public contributions only
+  LeetCode GraphQL                         -> problems solved
+Anything that fails keeps its last good value from data/cache.json.
 """
 import json
 import os
 import pathlib
+import re
 import sys
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import svg3d  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROFILE = ROOT / "data" / "profile.json"
 CACHE = ROOT / "data" / "cache.json"
-OUT = ROOT / "assets" / "stats-strip.svg"
+ASSETS = ROOT / "assets"
+README = ROOT / "README.md"
 
 
-def http_json(url, data=None, headers=None, timeout=20):
+def http_json(url, data=None, headers=None, timeout=25):
     req = urllib.request.Request(url, data=data, headers=headers or {})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.load(r)
 
 
-def github_stats(user):
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "profile-stats-bot",
-    }
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-    base = "https://api.github.com"
-
-    profile = http_json(f"{base}/users/{user}", headers=headers)
-    prs = http_json(
-        f"{base}/search/issues?q=author:{user}+type:pr+is:merged&per_page=1",
-        headers=headers,
-    )
-    repos = http_json(
-        f"{base}/users/{user}/repos?per_page=100&type=owner", headers=headers
-    )
-    return {
-        "merged_prs": prs["total_count"],
-        "public_repos": profile["public_repos"],
-        "followers": profile["followers"],
-        "stars": sum(r.get("stargazers_count", 0) for r in repos),
-    }
-
-
-def github_graphql(token, year):
-    """Matches the profile graph: includes private work when PROFILE_TOKEN is set."""
-    query = (
-        "query($from:DateTime!,$to:DateTime!){viewer{"
-        "pullRequests(states:MERGED){totalCount}"
-        "contributionsCollection(from:$from,to:$to)"
-        "{contributionCalendar{totalContributions}}}}"
-    )
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    body = json.dumps(
-        {"query": query, "variables": {"from": f"{year}-01-01T00:00:00Z", "to": now}}
-    ).encode()
+def gql(token, query, variables):
+    body = json.dumps({"query": query, "variables": variables}).encode()
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
         "User-Agent": "profile-stats-bot",
     }
     res = http_json("https://api.github.com/graphql", data=body, headers=headers)
-    v = res["data"]["viewer"]
+    if res.get("errors"):
+        raise RuntimeError(res["errors"][0].get("message"))
+    return res["data"]
+
+
+def iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+CAL_FIELDS = """
+  totalCommitContributions totalPullRequestContributions
+  totalPullRequestReviewContributions totalIssueContributions
+  restrictedContributionsCount
+  contributionCalendar { totalContributions
+    weeks { contributionDays { date contributionCount weekday } } }
+"""
+
+
+def github_data(user, token, use_viewer):
+    """One round of GraphQL calls. use_viewer=True sees private work (PAT)."""
+    who = "viewer" if use_viewer else "user(login:$login)"
+    var_decl = "" if use_viewer else "$login:String!,"
+    now = datetime.now(timezone.utc)
+    jan1 = now.replace(month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    base_vars = {} if use_viewer else {"login": user}
+
+    q_main = f"""query({var_decl}$from:DateTime!,$to:DateTime!,$yfrom:DateTime!){{ u: {who} {{
+      pullRequests(states:MERGED){{totalCount}}
+      rolling: contributionsCollection(from:$from,to:$to) {{ contributionYears {CAL_FIELDS} }}
+      year: contributionsCollection(from:$yfrom,to:$to) {{ {CAL_FIELDS}
+        commitContributionsByRepository(maxRepositories:6) {{
+          repository {{ nameWithOwner url isPrivate description primaryLanguage {{ name }} }}
+          contributions {{ totalCount }} }} }}
+      repositories(first:100, ownerAffiliations:OWNER, isFork:false, orderBy:{{field:PUSHED_AT,direction:DESC}}) {{
+        nodes {{ name isPrivate languages(first:10, orderBy:{{field:SIZE,direction:DESC}}) {{
+          edges {{ size node {{ name color }} }} }} }} }}
+    }} }}"""
+    d = gql(token, q_main, {**base_vars, "from": iso(now - timedelta(days=364)), "to": iso(now), "yfrom": iso(jan1)})["u"]
+
+    # All-time total: one small query per contribution year.
+    all_time = 0
+    for y in d["rolling"]["contributionYears"]:
+        q = f"""query({var_decl}$f:DateTime!,$t:DateTime!){{ u: {who} {{
+          contributionsCollection(from:$f,to:$t){{contributionCalendar{{totalContributions}}}} }} }}"""
+        end = min(now, datetime(y, 12, 31, 23, 59, 59, tzinfo=timezone.utc))
+        r = gql(token, q, {**base_vars, "f": f"{y}-01-01T00:00:00Z", "t": iso(end)})
+        all_time += r["u"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+
+    weeks = [
+        [(dd["date"], dd["contributionCount"], dd["weekday"]) for dd in w["contributionDays"]]
+        for w in d["rolling"]["contributionCalendar"]["weeks"]
+    ]
+    yr = d["year"]
+
+    lang_bytes, lang_color = {}, {}
+    for repo in d["repositories"]["nodes"]:
+        for e in repo["languages"]["edges"]:
+            n = e["node"]["name"]
+            lang_bytes[n] = lang_bytes.get(n, 0) + e["size"]
+            lang_color[n] = e["node"]["color"]
+    skip = {"Jupyter Notebook", "HTML", "CSS", "Procfile", "Dockerfile", "Shell", "Batchfile", "Makefile"}
+    total = sum(v for k, v in lang_bytes.items() if k not in skip) or 1
+    langs = sorted(
+        ([k, round(100 * v / total, 1), lang_color.get(k)] for k, v in lang_bytes.items() if k not in skip),
+        key=lambda t: -t[1],
+    )[:7]
+
+    repos = [
+        {
+            "name": r["repository"]["nameWithOwner"],
+            "url": r["repository"]["url"],
+            "private": r["repository"]["isPrivate"],
+            "lang": (r["repository"]["primaryLanguage"] or {}).get("name"),
+            "commits": r["contributions"]["totalCount"],
+        }
+        for r in yr["commitContributionsByRepository"]
+    ]
+
     return {
-        "merged_prs": v["pullRequests"]["totalCount"],
-        "contributions": v["contributionsCollection"]["contributionCalendar"][
-            "totalContributions"
-        ],
+        "merged_prs": d["pullRequests"]["totalCount"],
+        "contributions": yr["contributionCalendar"]["totalContributions"],
+        "all_time": all_time,
+        "breakdown": {
+            "commits": yr["totalCommitContributions"],
+            "prs": yr["totalPullRequestContributions"],
+            "reviews": yr["totalPullRequestReviewContributions"],
+            "issues": yr["totalIssueContributions"],
+            "private": yr["restrictedContributionsCount"],
+        },
+        "weeks": weeks,
+        "languages": langs,
+        "repos": repos,
     }
 
 
@@ -93,7 +155,7 @@ def leetcode_stats(user):
     res = http_json("https://leetcode.com/graphql", data=body, headers=headers)
     nums = res["data"]["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]
     solved = {n["difficulty"]: n["count"] for n in nums}
-    return {"leetcode": solved["All"]}
+    return {"leetcode": solved["All"], "leetcode_split": [solved.get(k, 0) for k in ("Easy", "Medium", "Hard")]}
 
 
 def load_json(path, default):
@@ -103,86 +165,116 @@ def load_json(path, default):
         return default
 
 
-def esc(s):
-    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+def activity_markdown(values, year):
+    b = values.get("breakdown") or {}
+    rows = []
+    for r in values.get("repos") or []:
+        if r["private"]:
+            name = "🔒 Private client work"
+        else:
+            name = f'[{r["name"].split("/")[-1]}]({r["url"]})'
+        rows.append(f'| {name} | {r.get("lang") or "—"} | **{r["commits"]}** |')
+    lines = []
+    if b:
+        lines.append(
+            f'<p align="center"><sub><b>{year} so far:</b> '
+            f'{b.get("commits", 0)} commits · {b.get("prs", 0)} pull requests · '
+            f'{b.get("reviews", 0)} code reviews · {b.get("issues", 0)} issues'
+            + (f' · {b.get("private", 0)} in private repos' if b.get("private") else "")
+            + "</sub></p>"
+        )
+    if rows:
+        lines += ["", "| Where I committed most this year | Language | Commits |", "|:--|:--:|:--:|", *rows]
+    return "\n".join(lines)
 
 
-def render(tiles, updated):
-    parts = []
-    for i, (value, l1, l2) in enumerate(tiles):
-        x = i * 153
-        cx = x + 67.5
-        parts.append(f'''  <g class="t" style="animation-delay:{i * 0.1:.1f}s">
-    <rect x="{x}" y="8" width="135" height="126" rx="16" fill="url(#card)" stroke="#1e3a4a"/>
-    <rect x="{x + 17}" y="8" width="100" height="4" rx="2" fill="url(#bar)"/>
-    <text x="{cx}" y="72" text-anchor="middle" class="n" filter="url(#glow)">{esc(value)}</text>
-    <text x="{cx}" y="98" text-anchor="middle" class="l">{esc(l1)}</text>
-    <text x="{cx}" y="115" text-anchor="middle" class="l">{esc(l2)}</text>
-  </g>''')
-    tiles_svg = "\n".join(parts)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 160" width="900" height="160" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#00c2a8"/></linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13223a"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient>
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <style>
-    .n{{font-size:38px;font-weight:800;fill:url(#g)}}
-    .l{{font-size:12px;fill:#94a3b8;letter-spacing:.3px}}
-    .t{{animation:rise .8s ease-out both}}
-    @keyframes rise{{from{{opacity:0;transform:translateY(8px)}}to{{opacity:1;transform:none}}}}
-    .live{{animation:pu 2s ease-in-out infinite}}
-    @keyframes pu{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}
-  </style>
-{tiles_svg}
-  <circle class="live" cx="352" cy="151" r="3" fill="#22c55e"/>
-  <text x="362" y="155" font-size="11" fill="#64748b">live stats · updated {esc(updated)}</text>
-</svg>
-'''
+def update_readme_block(md):
+    if not README.exists() or not md:
+        return
+    text = README.read_text()
+    new = re.sub(
+        r"(<!--ACTIVITY:START-->)(.*?)(<!--ACTIVITY:END-->)",
+        lambda m: f"{m.group(1)}\n{md}\n{m.group(3)}",
+        text,
+        flags=re.S,
+    )
+    if new != text:
+        README.write_text(new)
 
 
 def main():
     profile = load_json(PROFILE, {})
     cache = load_json(CACHE, {})
     manual = profile.get("manual", {})
+    user = profile.get("github_user", "architjoke")
+    now = datetime.now(timezone.utc)
     fresh = {}
 
-    year = datetime.now(timezone.utc).year
     pat = os.environ.get("PROFILE_TOKEN")
+    gh_token = os.environ.get("GITHUB_TOKEN")
+    sources = []
     if pat:
-        gh_fn, gh_arg = (lambda _u: github_graphql(pat, year)), None
-    else:
-        gh_fn, gh_arg = github_stats, profile.get("github_user", "architjoke")
-
-    for name, fn, arg in (
-        ("GitHub", gh_fn, gh_arg),
-        ("LeetCode", leetcode_stats, profile.get("leetcode_user", "")),
-    ):
+        sources.append(("GitHub (private + public)", lambda: github_data(user, pat, True)))
+    if gh_token:
+        sources.append(("GitHub (public only)", lambda: github_data(user, gh_token, False)))
+    for name, fn in sources:
         try:
-            fresh.update(fn(arg))
+            fresh.update(fn())
             print(f"{name}: ok")
-        except Exception as exc:  # keep last good values on any failure
-            print(f"{name}: failed ({exc}); using cached values", file=sys.stderr)
+            break
+        except Exception as exc:
+            print(f"{name}: failed ({exc})", file=sys.stderr)
+    try:
+        fresh.update(leetcode_stats(profile.get("leetcode_user", "")))
+        print("LeetCode: ok")
+    except Exception as exc:
+        print(f"LeetCode: failed ({exc}); using cached values", file=sys.stderr)
 
     values = dict(cache.get("values", {}))
     values.update(fresh)
 
-    updated = cache.get("updated") or datetime.now(timezone.utc).strftime("%d %b %Y")
+    updated = cache.get("updated") or now.strftime("%d %b %Y")
     if values != cache.get("values"):
-        updated = datetime.now(timezone.utc).strftime("%d %b %Y")
-    CACHE.write_text(json.dumps({"values": values, "updated": updated}, indent=2) + "\n")
+        updated = now.strftime("%d %b %Y")
+    CACHE.write_text(json.dumps({"values": values, "updated": updated}, indent=1) + "\n")
+
+    hero = profile.get("hero", {})
+    (ASSETS / "hero.svg").write_text(svg3d.render_hero(
+        hero.get("name", "ARCHIT GUPTA"),
+        hero.get("tagline", "AI ENGINEER · BACKEND · PRODUCT BUILDER"),
+        hero.get("stack", "FastAPI · Node/TS · PostgreSQL · PyTorch · Cursor · Claude"),
+    ))
 
     tiles = [
         (manual.get("modules", "15+"), "backend modules", "in one platform"),
         (values.get("leetcode", "250+"), "LeetCode problems", "solved"),
-        (values.get("contributions", "—"), f"contributions in {year}", "incl. private work"),
+        (values.get("contributions", "—"), f"contributions in {now.year}", "incl. private work"),
         (manual.get("hackathons", "5+"), "national hackathons", "& challenges"),
         (manual.get("cgpa", "8.8"), "CGPA", "B.Tech CSE '27"),
         (manual.get("certs", "20+"), "AI certifications", "Infosys Springboard"),
     ]
-    OUT.write_text(render(tiles, updated))
-    print("wrote", OUT)
+    (ASSETS / "stats-strip.svg").write_text(svg3d.render_stats_strip(tiles, updated))
+
+    weeks = values.get("weeks")
+    if not weeks and not (ASSETS / "skyline.svg").exists():
+        # Placeholder until the first successful API run: an empty 12-month grid.
+        start = (now - timedelta(days=364)).date()
+        start -= timedelta(days=(start.weekday() + 1) % 7)
+        days = [start + timedelta(days=k) for k in range((now.date() - start).days + 1)]
+        weeks = [[(d.isoformat(), 0, (d.weekday() + 1) % 7) for d in days[k:k + 7]] for k in range(0, len(days), 7)]
+    if weeks:
+        values_weeks = weeks
+        (ASSETS / "skyline.svg").write_text(svg3d.render_skyline(
+            values_weeks,
+            {"year": now.year, "year_total": values.get("contributions"),
+             "all_time": values.get("all_time"), "breakdown": values.get("breakdown")},
+            updated,
+        ))
+    if values.get("languages") or not (ASSETS / "languages.svg").exists():
+        (ASSETS / "languages.svg").write_text(svg3d.render_languages(values.get("languages") or [], updated))
+
+    update_readme_block(activity_markdown(values, now.year))
+    print("done")
 
 
 if __name__ == "__main__":

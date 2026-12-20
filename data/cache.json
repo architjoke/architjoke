@@ -1,7 +1,13 @@
 {
-  "values": {
-    "leetcode": 250,
-    "contributions": 176
-  },
-  "updated": "20 Dec 2026"
+ "values": {
+  "leetcode": 271,
+  "contributions": 177,
+  "merged_prs": 3,
+  "leetcode_split": [
+   108,
+   144,
+   19
+  ]
+ },
+ "updated": "20 Dec 2026"
 }
