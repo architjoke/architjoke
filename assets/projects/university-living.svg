@@ -36,6 +36,6 @@
     <text x="38" y="186" class="sv" fill="#2dd4bf">~60k</text><text x="38" y="203" class="sl">lines of code</text><text x="162" y="186" class="sv" fill="#2dd4bf">412</text><text x="162" y="203" class="sl">automated tests</text><text x="286" y="186" class="sv" fill="#2dd4bf">4</text><text x="286" y="203" class="sl">services</text>
     <rect x="38.0" y="218" width="78.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="77.0" y="232" text-anchor="middle" class="ch">TypeScript</text><rect x="122.0" y="218" width="58.8" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="151.4" y="232" text-anchor="middle" class="ch">FastAPI</text><rect x="186.8" y="218" width="65.2" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="219.4" y="232" text-anchor="middle" class="ch">Supabase</text><rect x="258.0" y="218" width="52.4" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="284.2" y="232" text-anchor="middle" class="ch">Gemini</text><rect x="316.4" y="218" width="65.2" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="349.0" y="232" text-anchor="middle" class="ch">LightGBM</text>
   </g>
-  <text x="38" y="268" class="ft"></text>
+  <text x="38" y="268" class="ft">12 commits · updated Dec 2026</text>
   <text x="408" y="268" text-anchor="end" class="go" fill="#2dd4bf">View repo →</text>
 </svg>

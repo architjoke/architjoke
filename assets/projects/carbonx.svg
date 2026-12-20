@@ -36,6 +36,6 @@
     <text x="38" y="186" class="sv" fill="#4ade80">24h</text><text x="38" y="203" class="sl">build</text><text x="162" y="186" class="sv" fill="#4ade80">Top 8%</text><text x="162" y="203" class="sl">of 2,600+ teams</text><text x="286" y="186" class="sv" fill="#4ade80">ERC-1155</text><text x="286" y="203" class="sl">on Polygon</text>
     <rect x="38.0" y="218" width="65.2" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="70.6" y="232" text-anchor="middle" class="ch">Solidity</text><rect x="109.2" y="218" width="58.8" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="138.6" y="232" text-anchor="middle" class="ch">Hardhat</text><rect x="174.0" y="218" width="58.8" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="203.4" y="232" text-anchor="middle" class="ch">FastAPI</text><rect x="238.8" y="218" width="46.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="261.8" y="232" text-anchor="middle" class="ch">React</text>
   </g>
-  <text x="38" y="268" class="ft"></text>
+  <text x="38" y="268" class="ft">5 commits · updated Dec 2026</text>
   <text x="408" y="268" text-anchor="end" class="go" fill="#4ade80">View repo →</text>
 </svg>

@@ -36,6 +36,6 @@
     <text x="38" y="186" class="sv" fill="#f472b6">2</text><text x="38" y="203" class="sl">model versions</text><text x="162" y="186" class="sv" fill="#f472b6">28×28</text><text x="162" y="203" class="sl">generated images</text><text x="286" y="186" class="sv" fill="#f472b6">GIF</text><text x="286" y="203" class="sl">training timelapse</text>
     <rect x="38.0" y="218" width="78.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="77.0" y="232" text-anchor="middle" class="ch">TensorFlow</text><rect x="122.0" y="218" width="46.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="145.0" y="232" text-anchor="middle" class="ch">Keras</text><rect x="174.0" y="218" width="78.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="213.0" y="232" text-anchor="middle" class="ch">Matplotlib</text>
   </g>
-  <text x="38" y="268" class="ft"></text>
+  <text x="38" y="268" class="ft">4 commits · updated Jun 2025</text>
   <text x="408" y="268" text-anchor="end" class="go" fill="#f472b6">View repo →</text>
 </svg>

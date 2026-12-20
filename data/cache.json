@@ -1,16 +1,16 @@
 {
  "values": {
   "leetcode": 271,
-  "contributions": 179,
+  "contributions": 183,
   "merged_prs": 3,
   "leetcode_split": [
    108,
    144,
    19
   ],
-  "all_time": 192,
+  "all_time": 198,
   "breakdown": {
-   "commits": 149,
+   "commits": 153,
    "prs": 18,
    "reviews": 0,
    "issues": 0,
@@ -1944,7 +1944,7 @@
    [
     [
      "2026-12-20",
-     5,
+     9,
      0
     ]
    ]
@@ -1952,7 +1952,7 @@
   "languages": [
    [
     "TypeScript",
-    51.6,
+    51.7,
     "#3178c6"
    ],
    [
@@ -1966,19 +1966,9 @@
     "#f1e05a"
    ],
    [
-    "PLpgSQL",
-    0.6,
-    "#336790"
-   ],
-   [
-    "Solidity",
-    0.1,
-    "#AA6746"
-   ],
-   [
-    "Mako",
-    0.0,
-    "#7e858d"
+    "Other",
+    0.7,
+    "#64748b"
    ]
   ],
   "repos": [
@@ -2009,7 +1999,33 @@
    2166,
    1003
   ],
-  "leetcode_rank": 611115
+  "leetcode_rank": 611115,
+  "projects": {
+   "architjoke/University-Living-MVP": {
+    "pushed": "2026-12-13T11:15:33Z",
+    "commits": 12
+   },
+   "architjoke/Road-Inspection": {
+    "pushed": "2026-11-23T21:35:21Z",
+    "commits": 38
+   },
+   "architjoke/Quiz-Module": {
+    "pushed": "2026-11-14T19:06:55Z",
+    "commits": 3
+   },
+   "architjoke/earthquake-impact-app": {
+    "pushed": "2025-10-23T11:57:15Z",
+    "commits": 3
+   },
+   "architjoke/DCGAN": {
+    "pushed": "2025-06-23T11:40:34Z",
+    "commits": 4
+   },
+   "architjoke/carbonx-tokenized-carbon-credits": {
+    "pushed": "2026-12-20T11:33:42Z",
+    "commits": 5
+   }
+  }
  },
  "updated": "20 Dec 2026"
 }

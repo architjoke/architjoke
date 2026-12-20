@@ -62,7 +62,7 @@ I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own th
 </div>
 
 <!--ACTIVITY:START-->
-<p align="center"><sub><b>2026 so far:</b> 149 commits · 18 pull requests</sub></p>
+<p align="center"><sub><b>2026 so far:</b> 153 commits · 18 pull requests</sub></p>
 
 | Where I committed most this year | Language | Commits |
 |:--|:--:|:--:|
