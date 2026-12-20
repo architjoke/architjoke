@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,60:0f766e,100:00c2a8&height=190&section=header&text=Archit%20Gupta&fontColor=ffffff&fontSize=50&fontAlignY=38&desc=AI%20Engineer%20%C2%B7%20Backend%20%C2%B7%20Product%20Builder&descSize=18&descAlignY=58" alt="Archit Gupta" />
+<img src="./assets/hero.svg" alt="Archit Gupta - AI Engineer, Backend, Product Builder" width="100%" />
 
 <a href="https://github.com/architjoke">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=00C2A8&center=true&vCenter=true&width=700&lines=Shipping+AI-powered+products+end+to+end;FastAPI+%C2%B7+Node%2FTypeScript+%C2%B7+PostgreSQL+%C2%B7+PyTorch;AI+Engineer+Intern+%40+MSG+Technologies;Open+to+SDE+%2F+AI+Engineer+roles+in+India" alt="Typing SVG" />
@@ -11,7 +11,7 @@
 <br/><br/>
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/archit-gupta-41379b293)
-[![Email](https://img.shields.io/badge/Email-0f172a?style=for-the-badge&logo=gmail&logoColor=00c2a8)](mailto:architgupta147@gmail.com)
+[![Email](https://img.shields.io/badge/Email-0f172a?style=for-the-badge&logo=gmail&logoColor=00c2a8)](https://mail.google.com/mail/?view=cm&fs=1&to=architgupta147@gmail.com&su=Hello%20Archit)
 [![LeetCode](https://img.shields.io/badge/LeetCode-0f172a?style=for-the-badge&logo=leetcode&logoColor=FFA116)](https://leetcode.com/u/architgupta147/)
 ![Profile views](https://komarev.com/ghpvc/?username=architjoke&style=for-the-badge&color=00c2a8&label=PROFILE+VIEWS)
 
@@ -21,16 +21,11 @@
 
 <div align="center">
 
-<img src="./assets/stats-strip.svg" alt="15+ backend modules, 250+ LeetCode problems, 5+ national hackathons, 8.8 CGPA, 20+ AI certifications" width="100%" />
+<img src="./assets/stats-strip.svg" alt="Live stats: backend modules, LeetCode problems solved, merged pull requests, national hackathons, CGPA, AI certifications" width="100%" />
 
 </div>
 
----:|:---:|:---:|:---:|:---:|
-| backend modules in one client platform | of 2,600+ teams, Unstoppable Hackathon | pan-India, RIDEhack '24 & '25 | CGPA, B.Tech CSE '27 | AI certifications |
-
-</div>
-
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 ## 👋 About
 
@@ -44,14 +39,7 @@ I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own th
 
 Turns vector-PDF engineering drawings into ready-to-submit PPAP documents.
 
-```mermaid
-flowchart LR
-    A["📄 Vector PDF<br/>drawing"] --> B["🔍 Layout<br/>analysis"]
-    B --> C["📐 Extract dimensions,<br/>GD&T, notes"]
-    C --> D["⚖️ ISO 286 / 2768<br/>tolerance parsing"]
-    D --> E["🎈 Balloon every<br/>feature"]
-    E --> F["📑 Dimensional report<br/>+ Excel / PDF templates"]
-```
+<img src="./assets/ppap-pipeline.svg" alt="PPAP pipeline: vector PDF drawing, layout analysis, extract dimensions GD&T and notes, ISO 286/2768 tolerance parsing, balloon every feature, PPAP report in Excel and PDF" width="100%" />
 
 - **Architecture:** FastAPI + PostgreSQL + S3 modular monolith with **15+ business modules**
 - **Security & multi-tenancy:** row-level security, role-based permissions, audit trail, virus-scanned uploads
@@ -171,14 +159,11 @@ I don't just use AI tools, I run a workflow around them.
 
 </div>
 
-## 📊 GitHub Activity
+## 📊 Top Languages
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=architjoke&show_icons=true&theme=tokyonight&hide_border=true&count_private=true&bg_color=0f172a&title_color=00c2a8&icon_color=00c2a8" alt="GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=architjoke&layout=compact&theme=tokyonight&hide_border=true&bg_color=0f172a&title_color=00c2a8" alt="Top languages" />
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=architjoke&bg_color=0f172a&color=00c2a8&line=00c2a8&point=ffffff&area=true&hide_border=true" alt="Contribution graph" width="95%" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=architjoke&layout=compact&theme=tokyonight&hide_border=true&bg_color=0f172a&title_color=00c2a8&langs_count=8" alt="Top languages" />
 
 </div>
 
@@ -192,7 +177,7 @@ I don't just use AI tools, I run a workflow around them.
 
 <div align="center">
 
-![Pull Shark](https://img.shields.io/badge/🦈_Pull_Shark-GitHub_Achievement-1f6feb?style=for-the-badge&labelColor=0f172a)
+[![Pull Shark](https://img.shields.io/badge/🦈_Pull_Shark-GitHub_Achievement-1f6feb?style=for-the-badge&labelColor=0f172a)](https://github.com/architjoke?tab=achievements&achievement=pull-shark)
 ![NEP Saarthi](https://img.shields.io/badge/🎓_NEP_Saarthi-Campus_Ambassador-00c2a8?style=for-the-badge&labelColor=0f172a)
 ![Top Ranker](https://img.shields.io/badge/🥇_Top_Ranker-Algorithms_%26_Problem_Solving-00c2a8?style=for-the-badge&labelColor=0f172a)
 
@@ -204,7 +189,7 @@ I don't just use AI tools, I run a workflow around them.
 
 ### 📬 Let's build something
 
-[![Email](https://img.shields.io/badge/architgupta147@gmail.com-00c2a8?style=for-the-badge&logo=gmail&logoColor=0f172a)](mailto:architgupta147@gmail.com)
+[![Email](https://img.shields.io/badge/architgupta147@gmail.com-00c2a8?style=for-the-badge&logo=gmail&logoColor=0f172a)](https://mail.google.com/mail/?view=cm&fs=1&to=architgupta147@gmail.com&su=Hello%20Archit)
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,100:00c2a8&height=90&section=footer" alt="footer" />
 

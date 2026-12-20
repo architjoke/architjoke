@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 165" width="900" height="165" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13223a"/><stop offset="1" stop-color="#0b1626"/></linearGradient>
+    <linearGradient id="last" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0b3b46"/></linearGradient>
+  </defs>
+  <style>
+    .num{font-size:12px;font-weight:700;fill:#5eead4;letter-spacing:1.5px}
+    .t{font-size:14px;font-weight:600;fill:#e2e8f0}
+    .flow{stroke:#00c2a8;stroke-width:2;stroke-dasharray:5 5;animation:dash 1.2s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-10}}
+    .pop{animation:rise .7s ease-out both}
+    @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  </style>
+  <text x="0" y="22" font-size="13" font-weight="700" fill="#94a3b8" letter-spacing="3">DRAWING  →  PPAP PACKAGE</text>
+  <g>
+    <line class="flow" x1="130" y1="102" x2="154" y2="102"/><line class="flow" x1="284" y1="102" x2="308" y2="102"/>
+    <line class="flow" x1="438" y1="102" x2="462" y2="102"/><line class="flow" x1="592" y1="102" x2="616" y2="102"/>
+    <line class="flow" x1="746" y1="102" x2="770" y2="102"/>
+  </g>
+  <g class="pop"><rect x="0" y="55" width="130" height="94" rx="14" fill="url(#card)" stroke="#1e3a4a"/><text x="14" y="80" class="num">01</text>
+    <text x="65" y="108" text-anchor="middle" class="t">Vector PDF</text><text x="65" y="128" text-anchor="middle" class="t">drawing</text></g>
+  <g class="pop" style="animation-delay:.1s"><rect x="154" y="55" width="130" height="94" rx="14" fill="url(#card)" stroke="#1e3a4a"/><text x="168" y="80" class="num">02</text>
+    <text x="219" y="108" text-anchor="middle" class="t">Layout</text><text x="219" y="128" text-anchor="middle" class="t">analysis</text></g>
+  <g class="pop" style="animation-delay:.2s"><rect x="308" y="55" width="130" height="94" rx="14" fill="url(#card)" stroke="#1e3a4a"/><text x="322" y="80" class="num">03</text>
+    <text x="373" y="108" text-anchor="middle" class="t">Extract dims,</text><text x="373" y="128" text-anchor="middle" class="t">GD&amp;T, notes</text></g>
+  <g class="pop" style="animation-delay:.3s"><rect x="462" y="55" width="130" height="94" rx="14" fill="url(#card)" stroke="#1e3a4a"/><text x="476" y="80" class="num">04</text>
+    <text x="527" y="108" text-anchor="middle" class="t">ISO 286 / 2768</text><text x="527" y="128" text-anchor="middle" class="t">tolerances</text></g>
+  <g class="pop" style="animation-delay:.4s"><rect x="616" y="55" width="130" height="94" rx="14" fill="url(#card)" stroke="#1e3a4a"/><text x="630" y="80" class="num">05</text>
+    <text x="681" y="108" text-anchor="middle" class="t">Balloon every</text><text x="681" y="128" text-anchor="middle" class="t">feature</text></g>
+  <g class="pop" style="animation-delay:.5s"><rect x="770" y="55" width="130" height="94" rx="14" fill="url(#last)" stroke="#2dd4bf" stroke-width="2"/><text x="784" y="80" class="num">06</text>
+    <text x="835" y="108" text-anchor="middle" class="t">PPAP report</text><text x="835" y="128" text-anchor="middle" class="t">Excel · PDF</text></g>
+</svg>
