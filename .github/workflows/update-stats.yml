@@ -9,6 +9,7 @@ on:
     paths:
       - "scripts/**"
       - "data/profile.json"
+      - "data/projects.json"
 
 permissions:
   contents: write

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" width="480" height="350" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#0d9488"/></linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <style>
+    .n{font-size:34px;font-weight:800;fill:url(#g)}
+    .l{font-size:12px;fill:#475569;letter-spacing:.2px}
+    .t{animation:rise .8s ease-out both}
+    @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .f{animation:fl 4.4s ease-in-out infinite}
+    @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .live{animation:pu 2s ease-in-out infinite}
+    @keyframes pu{0%,100%{opacity:.35}50%{opacity:1}}
+  </style>
+  <g class="f" style="animation-delay:0.00s"><g class="t" style="animation-delay:0.0s">
+    <ellipse cx="84.0" cy="166" rx="58.0" ry="5" fill="#00c2a8" opacity=".14"/>
+    <polygon points="142.0,32.0 153.0,21.0 153.0,141.0 142.0,152.0" fill="#9fd8cf"/>
+    <polygon points="14.0,32.0 25.0,21.0 153.0,21.0 142.0,32.0" fill="#c8ede7"/>
+    <rect x="14" y="32" width="128" height="120" rx="3" fill="url(#card)" stroke="#c4d4dc"/>
+    <rect x="28" y="32" width="100" height="3" rx="1.5" fill="url(#bar)"/>
+    <text x="78.0" y="94" text-anchor="middle" class="n" filter="url(#glow)">15+</text>
+    <text x="78.0" y="118" text-anchor="middle" class="l">backend modules</text>
+    <text x="78.0" y="135" text-anchor="middle" class="l">in one platform</text>
+  </g></g>
+  <g class="f" style="animation-delay:-0.55s"><g class="t" style="animation-delay:0.1s">
+    <ellipse cx="234.0" cy="166" rx="58.0" ry="5" fill="#00c2a8" opacity=".14"/>
+    <polygon points="292.0,32.0 303.0,21.0 303.0,141.0 292.0,152.0" fill="#9fd8cf"/>
+    <polygon points="164.0,32.0 175.0,21.0 303.0,21.0 292.0,32.0" fill="#c8ede7"/>
+    <rect x="164" y="32" width="128" height="120" rx="3" fill="url(#card)" stroke="#c4d4dc"/>
+    <rect x="178" y="32" width="100" height="3" rx="1.5" fill="url(#bar)"/>
+    <text x="228.0" y="94" text-anchor="middle" class="n" filter="url(#glow)">271</text>
+    <text x="228.0" y="118" text-anchor="middle" class="l">LeetCode problems</text>
+    <text x="228.0" y="135" text-anchor="middle" class="l">solved</text>
+  </g></g>
+  <g class="f" style="animation-delay:-1.10s"><g class="t" style="animation-delay:0.2s">
+    <ellipse cx="384.0" cy="166" rx="58.0" ry="5" fill="#00c2a8" opacity=".14"/>
+    <polygon points="442.0,32.0 453.0,21.0 453.0,141.0 442.0,152.0" fill="#9fd8cf"/>
+    <polygon points="314.0,32.0 325.0,21.0 453.0,21.0 442.0,32.0" fill="#c8ede7"/>
+    <rect x="314" y="32" width="128" height="120" rx="3" fill="url(#card)" stroke="#c4d4dc"/>
+    <rect x="328" y="32" width="100" height="3" rx="1.5" fill="url(#bar)"/>
+    <text x="378.0" y="94" text-anchor="middle" class="n" filter="url(#glow)">179</text>
+    <text x="378.0" y="118" text-anchor="middle" class="l">contributions in 2026</text>
+    <text x="378.0" y="135" text-anchor="middle" class="l">incl. private work</text>
+  </g></g>
+  <g class="f" style="animation-delay:-1.65s"><g class="t" style="animation-delay:0.3s">
+    <ellipse cx="84.0" cy="320" rx="58.0" ry="5" fill="#00c2a8" opacity=".14"/>
+    <polygon points="142.0,186.0 153.0,175.0 153.0,295.0 142.0,306.0" fill="#9fd8cf"/>
+    <polygon points="14.0,186.0 25.0,175.0 153.0,175.0 142.0,186.0" fill="#c8ede7"/>
+    <rect x="14" y="186" width="128" height="120" rx="3" fill="url(#card)" stroke="#c4d4dc"/>
+    <rect x="28" y="186" width="100" height="3" rx="1.5" fill="url(#bar)"/>
+    <text x="78.0" y="248" text-anchor="middle" class="n" filter="url(#glow)">10+</text>
+    <text x="78.0" y="272" text-anchor="middle" class="l">national hackathons</text>
+    <text x="78.0" y="289" text-anchor="middle" class="l">&amp; challenges</text>
+  </g></g>
+  <g class="f" style="animation-delay:-2.20s"><g class="t" style="animation-delay:0.4s">
+    <ellipse cx="234.0" cy="320" rx="58.0" ry="5" fill="#00c2a8" opacity=".14"/>
+    <polygon points="292.0,186.0 303.0,175.0 303.0,295.0 292.0,306.0" fill="#9fd8cf"/>
+    <polygon points="164.0,186.0 175.0,175.0 303.0,175.0 292.0,186.0" fill="#c8ede7"/>
+    <rect x="164" y="186" width="128" height="120" rx="3" fill="url(#card)" stroke="#c4d4dc"/>
+    <rect x="178" y="186" width="100" height="3" rx="1.5" fill="url(#bar)"/>
+    <text x="228.0" y="248" text-anchor="middle" class="n" filter="url(#glow)">8.8</text>
+    <text x="228.0" y="272" text-anchor="middle" class="l">CGPA</text>
+    <text x="228.0" y="289" text-anchor="middle" class="l">B.Tech CSE '27</text>
+  </g></g>
+  <g class="f" style="animation-delay:-2.75s"><g class="t" style="animation-delay:0.5s">
+    <ellipse cx="384.0" cy="320" rx="58.0" ry="5" fill="#00c2a8" opacity=".14"/>
+    <polygon points="442.0,186.0 453.0,175.0 453.0,295.0 442.0,306.0" fill="#9fd8cf"/>
+    <polygon points="314.0,186.0 325.0,175.0 453.0,175.0 442.0,186.0" fill="#c8ede7"/>
+    <rect x="314" y="186" width="128" height="120" rx="3" fill="url(#card)" stroke="#c4d4dc"/>
+    <rect x="328" y="186" width="100" height="3" rx="1.5" fill="url(#bar)"/>
+    <text x="378.0" y="248" text-anchor="middle" class="n" filter="url(#glow)">20+</text>
+    <text x="378.0" y="272" text-anchor="middle" class="l">AI certifications</text>
+    <text x="378.0" y="289" text-anchor="middle" class="l">Infosys Springboard</text>
+  </g></g>
+  <circle class="live" cx="146.0" cy="343" r="3" fill="#22c55e"/>
+  <text x="156.0" y="347" font-size="11" fill="#64748b">live stats · updated 20 Dec 2026</text>
+</svg>

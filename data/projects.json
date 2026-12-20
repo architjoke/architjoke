@@ -1,0 +1,172 @@
+[
+  {
+    "slug": "university-living",
+    "repo": "architjoke/University-Living-MVP",
+    "kicker": "AI platform · working prototype",
+    "title": "University Living: Lead Intent",
+    "tagline": "Reads web, WhatsApp, call and CRM signals, works out what each lead wants, scores intent and drafts the next best action.",
+    "stats": [
+      [
+        "~60k",
+        "lines of code"
+      ],
+      [
+        "412",
+        "automated tests"
+      ],
+      [
+        "4",
+        "services"
+      ]
+    ],
+    "stack": [
+      "TypeScript",
+      "FastAPI",
+      "Supabase",
+      "Gemini",
+      "LightGBM"
+    ],
+    "accent": "#2dd4bf"
+  },
+  {
+    "slug": "road-inspection",
+    "repo": "architjoke/Road-Inspection",
+    "kicker": "Computer vision · GIS",
+    "title": "AI Road Inspection System",
+    "tagline": "YOLO finds potholes and cracks, sizes and prices each repair, and verifies the fix with before/after photo comparison.",
+    "stats": [
+      [
+        "~32k",
+        "lines of code"
+      ],
+      [
+        "221",
+        "automated tests"
+      ],
+      [
+        "68",
+        "routes + APIs"
+      ]
+    ],
+    "stack": [
+      "Flask",
+      "YOLO",
+      "OpenCV",
+      "PostGIS",
+      "Leaflet"
+    ],
+    "accent": "#38bdf8"
+  },
+  {
+    "slug": "cma-quiz",
+    "repo": "architjoke/Quiz-Module",
+    "kicker": "EdTech · US CMA platform",
+    "title": "CMA Assessment Engine",
+    "tagline": "Question bank by Part and Topic, practice mode, timed mock tests with auto-submit, revision, dashboards and an admin panel.",
+    "stats": [
+      [
+        "8",
+        "feature modules"
+      ],
+      [
+        "3",
+        "user roles"
+      ],
+      [
+        "~12k",
+        "lines of code"
+      ]
+    ],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "PostgreSQL"
+    ],
+    "accent": "#a78bfa"
+  },
+  {
+    "slug": "impactsense",
+    "repo": "architjoke/earthquake-impact-app",
+    "kicker": "Machine learning",
+    "title": "ImpactSense: Earthquake Impact",
+    "tagline": "Predicts earthquake damage from live USGS data, soil type and depth, with SHAP explanations in a Streamlit dashboard.",
+    "stats": [
+      [
+        "4",
+        "ML models compared"
+      ],
+      [
+        "SHAP",
+        "explainability"
+      ],
+      [
+        "USGS",
+        "live data"
+      ]
+    ],
+    "stack": [
+      "scikit-learn",
+      "XGBoost",
+      "Pandas",
+      "Streamlit"
+    ],
+    "accent": "#fb923c"
+  },
+  {
+    "slug": "dcgan",
+    "repo": "architjoke/DCGAN",
+    "kicker": "Generative deep learning",
+    "title": "DCGAN Fashion Generator",
+    "tagline": "A DCGAN built from scratch that synthesises Fashion-MNIST clothing, with custom training loops and a GIF of it learning.",
+    "stats": [
+      [
+        "2",
+        "model versions"
+      ],
+      [
+        "28×28",
+        "generated images"
+      ],
+      [
+        "GIF",
+        "training timelapse"
+      ]
+    ],
+    "stack": [
+      "TensorFlow",
+      "Keras",
+      "Matplotlib"
+    ],
+    "accent": "#f472b6"
+  },
+  {
+    "slug": "carbonx",
+    "repo": "architjoke/carbonx-tokenized-carbon-credits",
+    "kicker": "Web3 + AI · hackathon",
+    "title": "CarbonX: Tokenized Carbon",
+    "tagline": "Carbon credits as ERC-1155 tokens on Polygon, with an AI oracle that verifies impact before credits are minted.",
+    "stats": [
+      [
+        "24h",
+        "build"
+      ],
+      [
+        "Top 8%",
+        "of 2,600+ teams"
+      ],
+      [
+        "ERC-1155",
+        "on Polygon"
+      ]
+    ],
+    "stack": [
+      "Solidity",
+      "Hardhat",
+      "FastAPI",
+      "React"
+    ],
+    "accent": "#4ade80"
+  }
+]

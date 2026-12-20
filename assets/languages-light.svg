@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" width="900" height="310" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#eef7f6"/></linearGradient>
+    <radialGradient id="spot" cx="50%" cy="80%" r="60%"><stop offset="0" stop-color="#00c2a8" stop-opacity=".18"/><stop offset="1" stop-color="#00c2a8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#337ed0"/><stop offset="1" stop-color="#1b426d"/></linearGradient><linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3878ad"/><stop offset="1" stop-color="#1d3f5b"/></linearGradient><linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdeb5e"/><stop offset="1" stop-color="#857b32"/></linearGradient><linearGradient id="f3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#366c97"/><stop offset="1" stop-color="#1c394f"/></linearGradient><linearGradient id="f4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b26c4a"/><stop offset="1" stop-color="#5e3926"/></linearGradient><linearGradient id="f5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#848c94"/><stop offset="1" stop-color="#45494e"/></linearGradient>
+    <clipPath id="clip"><rect width="900" height="310" rx="22"/></clipPath>
+  </defs>
+  <style>
+    .b{transform-box:fill-box;transform-origin:50% 100%;animation:grow 1s cubic-bezier(.2,.9,.25,1) both}
+    @keyframes grow{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+    .p{font-size:13px;font-weight:800;fill:#0f172a}
+    .nm{font-size:12.5px;fill:#475569}
+    .h{font-size:13px;font-weight:700;fill:#0d9488;letter-spacing:1.6px}
+    .s{font-size:11px;fill:#64748b}
+  </style>
+  <g clip-path="url(#clip)">
+    <rect width="900" height="310" fill="url(#bg)"/>
+    <rect width="900" height="310" fill="url(#spot)"/>
+    <text x="40" y="40" class="h">LANGUAGES I SHIP IN</text>
+    <text x="860" y="40" text-anchor="end" class="s">by code size across my repositories · updated 20 Dec 2026</text>
+    <polygon points="60.0,244.0 82.0,222.0 860.0,222.0 842.0,244.0" fill="#e6edf3" stroke="#d3dee6"/>
+  <g class="b" style="animation-delay:0.00s">
+    <polygon points="176.3,102.0 192.3,86.0 192.3,224.0 176.3,240.0" fill="#163659"/>
+    <polygon points="110.4,102.0 126.4,86.0 192.3,86.0 176.3,102.0" fill="#3d96f8"/>
+    <rect x="110.4" y="102.0" width="65.9" height="138.0" fill="url(#f0)"/>
+    <text x="151.3" y="77.0" text-anchor="middle" class="p">51.6%</text>
+  </g>
+  <text x="143.3" y="266" text-anchor="middle" class="nm">TypeScript</text>
+  <g class="b" style="animation-delay:0.12s">
+    <polygon points="302.9,124.1 318.9,108.1 318.9,224.0 302.9,240.0" fill="#18334a"/>
+    <polygon points="237.1,124.1 253.1,108.1 318.9,108.1 302.9,124.1" fill="#428ece"/>
+    <rect x="237.1" y="124.1" width="65.9" height="115.9" fill="url(#f1)"/>
+    <text x="278.0" y="99.1" text-anchor="middle" class="p">42.4%</text>
+  </g>
+  <text x="270.0" y="266" text-anchor="middle" class="nm">Python</text>
+  <g class="b" style="animation-delay:0.24s">
+    <polygon points="429.6,213.5 445.6,197.5 445.6,224.0 429.6,240.0" fill="#6c6528"/>
+    <polygon points="363.7,213.5 379.7,197.5 445.6,197.5 429.6,213.5" fill="#ffff70"/>
+    <rect x="363.7" y="213.5" width="65.9" height="26.5" fill="url(#f2)"/>
+    <text x="404.7" y="188.5" text-anchor="middle" class="p">5.2%</text>
+  </g>
+  <text x="396.7" y="266" text-anchor="middle" class="nm">JavaScript</text>
+  <g class="b" style="animation-delay:0.36s">
+    <polygon points="556.3,224.6 572.3,208.6 572.3,224.0 556.3,240.0" fill="#172e41"/>
+    <polygon points="490.4,224.6 506.4,208.6 572.3,208.6 556.3,224.6" fill="#4081b4"/>
+    <rect x="490.4" y="224.6" width="65.9" height="15.4" fill="url(#f3)"/>
+    <text x="531.3" y="199.6" text-anchor="middle" class="p">0.6%</text>
+  </g>
+  <text x="523.3" y="266" text-anchor="middle" class="nm">PLpgSQL</text>
+  <g class="b" style="animation-delay:0.48s">
+    <polygon points="682.9,225.8 698.9,209.8 698.9,224.0 682.9,240.0" fill="#4c2e20"/>
+    <polygon points="617.1,225.8 633.1,209.8 698.9,209.8 682.9,225.8" fill="#d48158"/>
+    <rect x="617.1" y="225.8" width="65.9" height="14.2" fill="url(#f4)"/>
+    <text x="658.0" y="200.8" text-anchor="middle" class="p">0.1%</text>
+  </g>
+  <text x="650.0" y="266" text-anchor="middle" class="nm">Solidity</text>
+  <g class="b" style="animation-delay:0.60s">
+    <polygon points="809.6,226.0 825.6,210.0 825.6,224.0 809.6,240.0" fill="#393c3f"/>
+    <polygon points="743.7,226.0 759.7,210.0 825.6,210.0 809.6,226.0" fill="#9ea6b0"/>
+    <rect x="743.7" y="226.0" width="65.9" height="14.0" fill="url(#f5)"/>
+    <text x="784.7" y="201.0" text-anchor="middle" class="p">0.0%</text>
+  </g>
+  <text x="776.7" y="266" text-anchor="middle" class="nm">Mako</text>
+  </g>
+  <rect x="1" y="1" width="898" height="308" rx="22" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+</svg>

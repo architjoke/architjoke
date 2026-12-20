@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 270" width="440" height="270" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15283f"/><stop offset="1" stop-color="#0a1320"/></linearGradient>
+    <radialGradient id="glow" cx="0%" cy="0%" r="80%"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".22"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect x="14" y="22" width="400" height="226" rx="4"/></clipPath>
+  </defs>
+  <style>
+    .f{animation:fl 5s ease-in-out infinite}
+    @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .cube{animation:sp 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes sp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    .t{font-size:20px;font-weight:800;fill:#e2e8f0}
+    .k{font-size:11px;font-weight:700;letter-spacing:1.4px}
+    .tg{font-size:13px;fill:#94a3b8}
+    .sv{font-size:22px;font-weight:800}
+    .sl{font-size:11px;fill:#7b8ea3}
+    .ch{font-size:11px;fill:#cbd5e1;font-weight:600}
+    .ft{font-size:11px;fill:#7b8ea3}
+    .go{font-size:12px;font-weight:700}
+  </style>
+  <ellipse cx="220.0" cy="262" rx="180.0" ry="5" fill="#2dd4bf" opacity=".12"/>
+  <g class="f">
+    <polygon points="414,22 426,10 426,236 414,248" fill="#0e443d"/>
+    <polygon points="14,22 26,10 426,10 414,22" fill="#166a60"/>
+    <g clip-path="url(#c)">
+      <rect x="14" y="22" width="400" height="226" fill="url(#card)"/>
+      <rect x="14" y="22" width="400" height="226" fill="url(#glow)"/>
+    </g>
+    <rect x="14" y="22" width="400" height="226" rx="4" fill="none" stroke="#1f4a55"/>
+    <rect x="14" y="22" width="160" height="3" fill="url(#bar)"/>
+    <g class="cube"><polygon points="370,46 386,54 370,62 354,54" fill="#38ffef"/><polygon points="354,54 370,62 370,80 354,72" fill="#24aa99"/><polygon points="386,54 370,62 370,80 386,72" fill="#197569"/></g>
+    <text x="38" y="56" class="k" fill="#2dd4bf">AI PLATFORM · WORKING PROTOTYPE</text>
+    <text x="38" y="84" class="t">University Living: Lead Intent</text>
+    <text x="38" y="114" class="tg">Reads web, WhatsApp, call and CRM signals, works out</text><text x="38" y="132" class="tg">what each lead wants, scores intent and drafts the</text><text x="38" y="150" class="tg">next best action.</text>
+    <text x="38" y="186" class="sv" fill="#2dd4bf">~60k</text><text x="38" y="203" class="sl">lines of code</text><text x="162" y="186" class="sv" fill="#2dd4bf">412</text><text x="162" y="203" class="sl">automated tests</text><text x="286" y="186" class="sv" fill="#2dd4bf">4</text><text x="286" y="203" class="sl">services</text>
+    <rect x="38.0" y="218" width="78.0" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="77.0" y="232" text-anchor="middle" class="ch">TypeScript</text><rect x="122.0" y="218" width="58.8" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="151.4" y="232" text-anchor="middle" class="ch">FastAPI</text><rect x="186.8" y="218" width="65.2" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="219.4" y="232" text-anchor="middle" class="ch">Supabase</text><rect x="258.0" y="218" width="52.4" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="284.2" y="232" text-anchor="middle" class="ch">Gemini</text><rect x="316.4" y="218" width="65.2" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="349.0" y="232" text-anchor="middle" class="ch">LightGBM</text>
+  </g>
+  <text x="38" y="268" class="ft"></text>
+  <text x="408" y="268" text-anchor="end" class="go" fill="#2dd4bf">View repo →</text>
+</svg>

@@ -196,7 +196,7 @@ def render_skyline(weeks, extra, updated, layout="desktop"):
     items = [("Commits", bd.get("commits", 0)), ("Pull requests", bd.get("prs", 0)),
              ("Code reviews", bd.get("reviews", 0)), ("Issues", bd.get("issues", 0)),
              ("Private repos", bd.get("private", 0))]
-    items = [t for t in items if t[0] != "Private repos" or t[1]]
+    items = [t for t in items if t[1] or t[0] in ("Commits", "Pull requests")]
     if any(v for _, v in items):
         top = max(v for _, v in items) or 1
         bx, by, bw = (20, 634, 440) if mobile else (650, 250, 226)

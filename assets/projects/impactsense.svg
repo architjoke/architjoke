@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 270" width="440" height="270" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#15283f"/><stop offset="1" stop-color="#0a1320"/></linearGradient>
+    <radialGradient id="glow" cx="0%" cy="0%" r="80%"><stop offset="0" stop-color="#fb923c" stop-opacity=".22"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect x="14" y="22" width="400" height="226" rx="4"/></clipPath>
+  </defs>
+  <style>
+    .f{animation:fl 5s ease-in-out infinite}
+    @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .cube{animation:sp 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes sp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    .t{font-size:20px;font-weight:800;fill:#e2e8f0}
+    .k{font-size:11px;font-weight:700;letter-spacing:1.4px}
+    .tg{font-size:13px;fill:#94a3b8}
+    .sv{font-size:22px;font-weight:800}
+    .sl{font-size:11px;fill:#7b8ea3}
+    .ch{font-size:11px;fill:#cbd5e1;font-weight:600}
+    .ft{font-size:11px;fill:#7b8ea3}
+    .go{font-size:12px;font-weight:700}
+  </style>
+  <ellipse cx="220.0" cy="262" rx="180.0" ry="5" fill="#fb923c" opacity=".12"/>
+  <g class="f">
+    <polygon points="414,22 426,10 426,236 414,248" fill="#502f13"/>
+    <polygon points="14,22 26,10 426,10 414,22" fill="#7e491e"/>
+    <g clip-path="url(#c)">
+      <rect x="14" y="22" width="400" height="226" fill="url(#card)"/>
+      <rect x="14" y="22" width="400" height="226" fill="url(#glow)"/>
+    </g>
+    <rect x="14" y="22" width="400" height="226" rx="4" fill="none" stroke="#1f4a55"/>
+    <rect x="14" y="22" width="160" height="3" fill="url(#bar)"/>
+    <g class="cube"><polygon points="370,46 386,54 370,62 354,54" fill="#ffb64b"/><polygon points="354,54 370,62 370,80 354,72" fill="#c97530"/><polygon points="386,54 370,62 370,80 386,72" fill="#8a5021"/></g>
+    <text x="38" y="56" class="k" fill="#fb923c">MACHINE LEARNING</text>
+    <text x="38" y="84" class="t">ImpactSense: Earthquake Impact</text>
+    <text x="38" y="114" class="tg">Predicts earthquake damage from live USGS data, soil</text><text x="38" y="132" class="tg">type and depth, with SHAP explanations in a Streamlit</text><text x="38" y="150" class="tg">dashboard.</text>
+    <text x="38" y="186" class="sv" fill="#fb923c">4</text><text x="38" y="203" class="sl">ML models compared</text><text x="162" y="186" class="sv" fill="#fb923c">SHAP</text><text x="162" y="203" class="sl">explainability</text><text x="286" y="186" class="sv" fill="#fb923c">USGS</text><text x="286" y="203" class="sl">live data</text>
+    <rect x="38.0" y="218" width="90.8" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="83.4" y="232" text-anchor="middle" class="ch">scikit-learn</text><rect x="134.8" y="218" width="58.8" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="164.2" y="232" text-anchor="middle" class="ch">XGBoost</text><rect x="199.6" y="218" width="52.4" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="225.8" y="232" text-anchor="middle" class="ch">Pandas</text><rect x="258.0" y="218" width="71.6" height="20" rx="10" fill="#0f2a33" stroke="#1f4a55"/><text x="293.8" y="232" text-anchor="middle" class="ch">Streamlit</text>
+  </g>
+  <text x="38" y="268" class="ft"></text>
+  <text x="408" y="268" text-anchor="end" class="go" fill="#fb923c">View repo →</text>
+</svg>

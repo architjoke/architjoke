@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 270" width="440" height="270" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f1f5f9"/></linearGradient>
+    <radialGradient id="glow" cx="0%" cy="0%" r="80%"><stop offset="0" stop-color="#4ade80" stop-opacity=".22"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#4ade80" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><rect x="14" y="22" width="400" height="226" rx="4"/></clipPath>
+  </defs>
+  <style>
+    .f{animation:fl 5s ease-in-out infinite}
+    @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    .cube{animation:sp 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes sp{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    .t{font-size:20px;font-weight:800;fill:#0f172a}
+    .k{font-size:11px;font-weight:700;letter-spacing:1.4px}
+    .tg{font-size:13px;fill:#475569}
+    .sv{font-size:22px;font-weight:800}
+    .sl{font-size:11px;fill:#52627a}
+    .ch{font-size:11px;fill:#334155;font-weight:600}
+    .ft{font-size:11px;fill:#52627a}
+    .go{font-size:12px;font-weight:700}
+  </style>
+  <ellipse cx="220.0" cy="262" rx="180.0" ry="5" fill="#4ade80" opacity=".12"/>
+  <g class="f">
+    <polygon points="414,22 426,10 426,236 414,248" fill="#184729"/>
+    <polygon points="14,22 26,10 426,10 414,22" fill="#256f40"/>
+    <g clip-path="url(#c)">
+      <rect x="14" y="22" width="400" height="226" fill="url(#card)"/>
+      <rect x="14" y="22" width="400" height="226" fill="url(#glow)"/>
+    </g>
+    <rect x="14" y="22" width="400" height="226" rx="4" fill="none" stroke="#c4d4dc"/>
+    <rect x="14" y="22" width="160" height="3" fill="url(#bar)"/>
+    <g class="cube"><polygon points="370,46 386,54 370,62 354,54" fill="#5cffa0"/><polygon points="354,54 370,62 370,80 354,72" fill="#3bb266"/><polygon points="386,54 370,62 370,80 386,72" fill="#297a46"/></g>
+    <text x="38" y="56" class="k" fill="#4ade80">WEB3 + AI · HACKATHON</text>
+    <text x="38" y="84" class="t">CarbonX: Tokenized Carbon</text>
+    <text x="38" y="114" class="tg">Carbon credits as ERC-1155 tokens on Polygon, with an</text><text x="38" y="132" class="tg">AI oracle that verifies impact before credits are</text><text x="38" y="150" class="tg">minted.</text>
+    <text x="38" y="186" class="sv" fill="#4ade80">24h</text><text x="38" y="203" class="sl">build</text><text x="162" y="186" class="sv" fill="#4ade80">Top 8%</text><text x="162" y="203" class="sl">of 2,600+ teams</text><text x="286" y="186" class="sv" fill="#4ade80">ERC-1155</text><text x="286" y="203" class="sl">on Polygon</text>
+    <rect x="38.0" y="218" width="65.2" height="20" rx="10" fill="#e3f5f1" stroke="#c4d4dc"/><text x="70.6" y="232" text-anchor="middle" class="ch">Solidity</text><rect x="109.2" y="218" width="58.8" height="20" rx="10" fill="#e3f5f1" stroke="#c4d4dc"/><text x="138.6" y="232" text-anchor="middle" class="ch">Hardhat</text><rect x="174.0" y="218" width="58.8" height="20" rx="10" fill="#e3f5f1" stroke="#c4d4dc"/><text x="203.4" y="232" text-anchor="middle" class="ch">FastAPI</text><rect x="238.8" y="218" width="46.0" height="20" rx="10" fill="#e3f5f1" stroke="#c4d4dc"/><text x="261.8" y="232" text-anchor="middle" class="ch">React</text>
+  </g>
+  <text x="38" y="268" class="ft"></text>
+  <text x="408" y="268" text-anchor="end" class="go" fill="#4ade80">View repo →</text>
+</svg>

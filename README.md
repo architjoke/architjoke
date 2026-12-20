@@ -2,7 +2,10 @@
 
 <div align="center">
 
-<img src="./assets/hero.svg" alt="Archit Gupta - AI Engineer, Backend, Product Builder" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img src="./assets/hero.svg" alt="Archit Gupta - AI Engineer, Backend, Product Builder" width="100%" />
+</picture>
 
 <a href="https://github.com/architjoke">
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=18&duration=3000&pause=1000&color=00C2A8&center=true&vCenter=true&width=700&lines=Shipping+AI-powered+products+end+to+end;FastAPI+%C2%B7+Node%2FTypeScript+%C2%B7+PostgreSQL+%C2%B7+PyTorch;AI+Engineer+Intern+%40+MSG+Technologies;Open+to+SDE+%2F+AI+Engineer+roles+in+India" alt="Typing SVG" />
@@ -26,13 +29,18 @@
 <div align="center">
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/stats-strip-mobile-light.svg" />
   <source media="(max-width: 700px)" srcset="./assets/stats-strip-mobile.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-strip-light.svg" />
   <img src="./assets/stats-strip.svg" alt="Live stats: backend modules, LeetCode problems solved, contributions this year, national hackathons, CGPA, AI certifications" width="100%" />
 </picture>
 
 </div>
 
-<img src="./assets/divider.svg" alt="" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/divider-light.svg" />
+  <img src="./assets/divider.svg" alt="" width="100%" />
+</picture>
 
 ## 👋 About
 
@@ -45,13 +53,22 @@ I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own th
 <div align="center">
 
 <picture>
+  <source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/skyline-mobile-light.svg" />
   <source media="(max-width: 700px)" srcset="./assets/skyline-mobile.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/skyline-light.svg" />
   <img src="./assets/skyline.svg" alt="3D contribution skyline: every day of the last 12 months as a tower, with contributions this year, streaks, best day and a breakdown of commits, pull requests, reviews and issues. Includes private work and matches the GitHub contribution graph." width="100%" />
 </picture>
 
 </div>
 
 <!--ACTIVITY:START-->
+<p align="center"><sub><b>2026 so far:</b> 149 commits · 18 pull requests</sub></p>
+
+| Where I committed most this year | Language | Commits |
+|:--|:--:|:--:|
+| [Road-Inspection](https://github.com/architjoke/Road-Inspection) | Python | **31** |
+| [University-Living-MVP](https://github.com/architjoke/University-Living-MVP) | TypeScript | **13** |
+| [Javascript-Backend-Learning-Project](https://github.com/architjoke/Javascript-Backend-Learning-Project) | JavaScript | **13** |
 <!--ACTIVITY:END-->
 
 <p align="center"><sub>🤖 Rebuilt every 6 hours by a GitHub Action from the GitHub and LeetCode APIs, private contributions included.</sub></p>
@@ -62,7 +79,10 @@ I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own th
 
 Turns vector-PDF engineering drawings into ready-to-submit PPAP documents.
 
-<img src="./assets/ppap-pipeline.svg" alt="PPAP pipeline: vector PDF drawing, layout analysis, extract dimensions GD&T and notes, ISO 286/2768 tolerance parsing, balloon every feature, PPAP report in Excel and PDF" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/ppap-pipeline-light.svg" />
+  <img src="./assets/ppap-pipeline.svg" alt="PPAP pipeline: vector PDF drawing, layout analysis, extract dimensions GD&T and notes, ISO 286/2768 tolerance parsing, balloon every feature, PPAP report in Excel and PDF" width="100%" />
+</picture>
 
 - **Architecture:** FastAPI + PostgreSQL + S3 modular monolith with **15+ business modules**
 - **Security & multi-tenancy:** row-level security, role-based permissions, audit trail, virus-scanned uploads
@@ -70,6 +90,45 @@ Turns vector-PDF engineering drawings into ready-to-submit PPAP documents.
 - **Quality:** integration and end-to-end test coverage on the extraction and ballooning pipeline
 
 ## 📌 Featured Projects
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://github.com/architjoke/University-Living-MVP"><picture>
+      <source media="(prefers-color-scheme: light)" srcset="./assets/projects/university-living-light.svg" />
+      <img src="./assets/projects/university-living.svg" alt="University Living: AI lead-intent platform" width="100%" />
+    </picture></a></td>
+    <td width="50%"><a href="https://github.com/architjoke/Road-Inspection"><picture>
+      <source media="(prefers-color-scheme: light)" srcset="./assets/projects/road-inspection-light.svg" />
+      <img src="./assets/projects/road-inspection.svg" alt="AI Road Inspection System" width="100%" />
+    </picture></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/architjoke/Quiz-Module"><picture>
+      <source media="(prefers-color-scheme: light)" srcset="./assets/projects/cma-quiz-light.svg" />
+      <img src="./assets/projects/cma-quiz.svg" alt="CMA Assessment Engine" width="100%" />
+    </picture></a></td>
+    <td width="50%"><a href="https://github.com/architjoke/earthquake-impact-app"><picture>
+      <source media="(prefers-color-scheme: light)" srcset="./assets/projects/impactsense-light.svg" />
+      <img src="./assets/projects/impactsense.svg" alt="ImpactSense: earthquake impact prediction" width="100%" />
+    </picture></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/architjoke/DCGAN"><picture>
+      <source media="(prefers-color-scheme: light)" srcset="./assets/projects/dcgan-light.svg" />
+      <img src="./assets/projects/dcgan.svg" alt="DCGAN Fashion Generator" width="100%" />
+    </picture></a></td>
+    <td width="50%"><a href="https://github.com/architjoke/carbonx-tokenized-carbon-credits"><picture>
+      <source media="(prefers-color-scheme: light)" srcset="./assets/projects/carbonx-light.svg" />
+      <img src="./assets/projects/carbonx.svg" alt="CarbonX: tokenized carbon credits" width="100%" />
+    </picture></a></td>
+  </tr>
+</table>
+
+<p align="center"><sub>👆 Click any card to open the repo. Commit counts and dates update automatically.</sub></p>
+
+<details>
+<summary><b>🔍 Project deep dives: architecture, features and stack</b></summary>
+<br/>
 
 <table>
   <tr>
@@ -157,6 +216,8 @@ stateDiagram-v2
 
 </details>
 
+</details>
+
 **More builds:** 🤖 **Ace-Agent**, a job-application automation agent &nbsp;·&nbsp; 💬 **Another U**, a privacy-first avatar social platform backend with real-time WebSocket voice &nbsp;·&nbsp; ⚡ [**CarbonX**](https://github.com/architjoke/carbonx-tokenized-carbon-credits), a 24-hour hackathon MVP in a stack I'd never touched before &nbsp;·&nbsp; 🎬 [**Video platform backend**](https://github.com/architjoke/Javascript-Backend-Learning-Project), Express + MongoDB with JWT auth and Cloudinary uploads
 
 ## 🤖 AI-Native Workflow
@@ -216,7 +277,17 @@ I don't just use AI tools, I run a workflow around them.
 
 <div align="center">
 
-<img src="./assets/languages.svg" alt="3D bar chart of the languages across my repositories, updated automatically" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/languages-light.svg" />
+  <img src="./assets/languages.svg" alt="3D bar chart of the languages across my repositories, updated automatically" width="100%" />
+</picture>
+
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/leetcode-light.svg" />
+  <img src="./assets/leetcode.svg" alt="LeetCode: problems solved by difficulty, updated automatically" width="100%" />
+</picture>
 
 </div>
 
@@ -224,7 +295,10 @@ I don't just use AI tools, I run a workflow around them.
 
 <div align="center">
 
-<img src="./assets/hackathons.svg" alt="Hackathon record: Top 50 at RIDEhack '24 and '25, Top 8% (200 of 2,600+ teams) at Unstoppable Hackathon LNMIIT, 10+ national hackathons and challenges including Amazon ML Challenge and IIT Madras" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hackathons-light.svg" />
+  <img src="./assets/hackathons.svg" alt="Hackathon record: Top 50 at RIDEhack '24 and '25, Top 8% (200 of 2,600+ teams) at Unstoppable Hackathon LNMIIT, 10+ national hackathons and challenges including Amazon ML Challenge and IIT Madras" width="100%" />
+</picture>
 
 </div>
 

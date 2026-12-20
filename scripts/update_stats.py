@@ -24,9 +24,11 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import svg3d  # noqa: E402
+import svg3d_extra  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROFILE = ROOT / "data" / "profile.json"
+PROJECTS = ROOT / "data" / "projects.json"
 CACHE = ROOT / "data" / "cache.json"
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
@@ -106,12 +108,17 @@ def github_data(user, token, use_viewer):
             n = e["node"]["name"]
             lang_bytes[n] = lang_bytes.get(n, 0) + e["size"]
             lang_color[n] = e["node"]["color"]
-    skip = {"Jupyter Notebook", "HTML", "CSS", "Procfile", "Dockerfile", "Shell", "Batchfile", "Makefile"}
+    skip = {"Jupyter Notebook", "HTML", "CSS", "Procfile", "Dockerfile", "Shell", "Batchfile",
+            "Makefile", "Mako", "Jinja", "PowerShell", "SCSS"}
     total = sum(v for k, v in lang_bytes.items() if k not in skip) or 1
-    langs = sorted(
+    ranked = sorted(
         ([k, round(100 * v / total, 1), lang_color.get(k)] for k, v in lang_bytes.items() if k not in skip),
         key=lambda t: -t[1],
-    )[:7]
+    )
+    langs = [t for t in ranked if t[1] >= 1][:6]
+    other = round(100 - sum(t[1] for t in langs), 1)
+    if other >= 0.5:
+        langs.append(["Other", other, "#64748b"])
 
     repos = [
         {
@@ -143,8 +150,9 @@ def github_data(user, token, use_viewer):
 
 def leetcode_stats(user):
     query = (
-        "query u($u:String!){matchedUser(username:$u)"
-        "{submitStatsGlobal{acSubmissionNum{difficulty count}}}}"
+        "query u($u:String!){allQuestionsCount{difficulty count}"
+        "matchedUser(username:$u){profile{ranking}"
+        "submitStatsGlobal{acSubmissionNum{difficulty count}}}}"
     )
     body = json.dumps({"query": query, "variables": {"u": user}}).encode()
     headers = {
@@ -153,9 +161,38 @@ def leetcode_stats(user):
         "User-Agent": "Mozilla/5.0 (profile-stats-bot)",
     }
     res = http_json("https://leetcode.com/graphql", data=body, headers=headers)
-    nums = res["data"]["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]
+    data = res["data"]
+    nums = data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]
     solved = {n["difficulty"]: n["count"] for n in nums}
-    return {"leetcode": solved["All"], "leetcode_split": [solved.get(k, 0) for k in ("Easy", "Medium", "Hard")]}
+    totals = {n["difficulty"]: n["count"] for n in data.get("allQuestionsCount") or []}
+    return {
+        "leetcode": solved["All"],
+        "leetcode_split": [solved.get(k, 0) for k in ("Easy", "Medium", "Hard")],
+        "leetcode_totals": [totals.get(k, 0) for k in ("Easy", "Medium", "Hard")],
+        "leetcode_rank": (data["matchedUser"].get("profile") or {}).get("ranking"),
+    }
+
+
+def project_stats(token, repos):
+    """Commit count and last push for each featured repo, in one GraphQL call."""
+    parts = []
+    for i, full in enumerate(repos):
+        owner, name = full.split("/")
+        parts.append(
+            f'r{i}: repository(owner:"{owner}",name:"{name}"){{ pushedAt '
+            "defaultBranchRef{target{... on Commit{history{totalCount}}}} }"
+        )
+    data = gql(token, "query{" + " ".join(parts) + "}", {})
+    out = {}
+    for i, full in enumerate(repos):
+        node = data.get(f"r{i}")
+        if node:
+            ref = node.get("defaultBranchRef") or {}
+            out[full] = {
+                "pushed": node.get("pushedAt"),
+                "commits": ((ref.get("target") or {}).get("history") or {}).get("totalCount"),
+            }
+    return {"projects": out}
 
 
 def load_json(path, default):
@@ -178,9 +215,9 @@ def activity_markdown(values, year):
     if b:
         lines.append(
             f'<p align="center"><sub><b>{year} so far:</b> '
-            f'{b.get("commits", 0)} commits · {b.get("prs", 0)} pull requests · '
-            f'{b.get("reviews", 0)} code reviews · {b.get("issues", 0)} issues'
-            + (f' · {b.get("private", 0)} in private repos' if b.get("private") else "")
+            + " · ".join(f"{b[k]} {label}" for k, label in (
+                ("commits", "commits"), ("prs", "pull requests"), ("reviews", "code reviews"),
+                ("issues", "issues"), ("private", "in private repos")) if b.get(k))
             + "</sub></p>"
         )
     if rows:
@@ -224,6 +261,14 @@ def main():
             break
         except Exception as exc:
             print(f"{name}: failed ({exc})", file=sys.stderr)
+    projects = load_json(PROJECTS, [])
+    token = pat or gh_token
+    if token and projects:
+        try:
+            fresh.update(project_stats(token, [p["repo"] for p in projects]))
+            print("Projects: ok")
+        except Exception as exc:
+            print(f"Projects: failed ({exc}); using cached values", file=sys.stderr)
     try:
         fresh.update(leetcode_stats(profile.get("leetcode_user", "")))
         print("LeetCode: ok")
@@ -271,6 +316,25 @@ def main():
         (ASSETS / "skyline-mobile.svg").write_text(svg3d.render_skyline(values_weeks, extra, updated, "mobile"))
     if values.get("languages") or not (ASSETS / "languages.svg").exists():
         (ASSETS / "languages.svg").write_text(svg3d.render_languages(values.get("languages") or [], updated))
+
+    if values.get("leetcode"):
+        (ASSETS / "leetcode.svg").write_text(svg3d_extra.render_leetcode(
+            values["leetcode"], values.get("leetcode_split") or [0, 0, 0],
+            values.get("leetcode_totals") or [0, 0, 0], values.get("leetcode_rank"),
+            profile.get("leetcode_user", ""), updated,
+        ))
+
+    cards = ASSETS / "projects"
+    cards.mkdir(exist_ok=True)
+    live = values.get("projects") or {}
+    for p in projects:
+        (cards / f'{p["slug"]}.svg').write_text(svg3d_extra.render_project_card(p, live.get(p["repo"])))
+
+    # Light-mode twin of every graphic (hand-made ones included)
+    for f in list(ASSETS.glob("*.svg")) + list(cards.glob("*.svg")):
+        if f.stem.endswith("-light"):
+            continue
+        f.with_name(f"{f.stem}-light.svg").write_text(svg3d_extra.to_light(f.read_text()))
 
     update_readme_block(activity_markdown(values, now.year))
     print("done")
