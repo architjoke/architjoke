@@ -254,9 +254,10 @@ def main():
         (manual.get("certs", "20+"), "AI certifications", "Infosys Springboard"),
     ]
     (ASSETS / "stats-strip.svg").write_text(svg3d.render_stats_strip(tiles, updated))
+    (ASSETS / "stats-strip-mobile.svg").write_text(svg3d.render_stats_strip(tiles, updated, "mobile"))
 
     weeks = values.get("weeks")
-    if not weeks and not (ASSETS / "skyline.svg").exists():
+    if not weeks and not (ASSETS / "skyline-mobile.svg").exists():
         # Placeholder until the first successful API run: an empty 12-month grid.
         start = (now - timedelta(days=364)).date()
         start -= timedelta(days=(start.weekday() + 1) % 7)
@@ -264,12 +265,10 @@ def main():
         weeks = [[(d.isoformat(), 0, (d.weekday() + 1) % 7) for d in days[k:k + 7]] for k in range(0, len(days), 7)]
     if weeks:
         values_weeks = weeks
-        (ASSETS / "skyline.svg").write_text(svg3d.render_skyline(
-            values_weeks,
-            {"year": now.year, "year_total": values.get("contributions"),
-             "all_time": values.get("all_time"), "breakdown": values.get("breakdown")},
-            updated,
-        ))
+        extra = {"year": now.year, "year_total": values.get("contributions"),
+                 "all_time": values.get("all_time"), "breakdown": values.get("breakdown")}
+        (ASSETS / "skyline.svg").write_text(svg3d.render_skyline(values_weeks, extra, updated))
+        (ASSETS / "skyline-mobile.svg").write_text(svg3d.render_skyline(values_weeks, extra, updated, "mobile"))
     if values.get("languages") or not (ASSETS / "languages.svg").exists():
         (ASSETS / "languages.svg").write_text(svg3d.render_languages(values.get("languages") or [], updated))
 

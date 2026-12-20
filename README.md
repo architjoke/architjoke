@@ -25,7 +25,10 @@
 
 <div align="center">
 
-<img src="./assets/stats-strip.svg" alt="Live stats: backend modules, LeetCode problems solved, merged pull requests, national hackathons, CGPA, AI certifications" width="100%" />
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/stats-strip-mobile.svg" />
+  <img src="./assets/stats-strip.svg" alt="Live stats: backend modules, LeetCode problems solved, contributions this year, national hackathons, CGPA, AI certifications" width="100%" />
+</picture>
 
 </div>
 
@@ -41,7 +44,10 @@ I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own th
 
 <div align="center">
 
-<img src="./assets/skyline.svg" alt="3D contribution skyline: every day of the last 12 months as a tower, with contributions this year, streaks, best day and a breakdown of commits, pull requests, reviews and issues. Includes private work and matches the GitHub contribution graph." width="100%" />
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/skyline-mobile.svg" />
+  <img src="./assets/skyline.svg" alt="3D contribution skyline: every day of the last 12 months as a tower, with contributions this year, streaks, best day and a breakdown of commits, pull requests, reviews and issues. Includes private work and matches the GitHub contribution graph." width="100%" />
+</picture>
 
 </div>
 
@@ -67,6 +73,23 @@ Turns vector-PDF engineering drawings into ready-to-submit PPAP documents.
 
 <table>
   <tr>
+    <td valign="top">
+      <h3>🎯 University Living: AI Lead-Intent Layer</h3>
+      <sub><b>Working prototype · multi-service AI platform · Node + Python + Supabase</b></sub>
+      <p>An AI layer that plugs into a student-housing company's sales stack. It reads signals from the website, WhatsApp, calls and the CRM, works out what each lead wants, scores them and drafts the next best action for advisors.</p>
+      <ul>
+        <li><b>4 services:</b> Express intent gateway + pipeline worker, FastAPI AI engine, scheduler, React console, all wired by shared JSON-Schema contracts</li>
+        <li><b>AI engine:</b> PII masking, rules + <b>Gemini</b> understanding, <b>faster-whisper</b> call transcription, lead scoring, next-best-action and reply drafting</li>
+        <li><b>Shadow ML:</b> <b>LightGBM</b> intent model with <b>SHAP</b> explanations and an offline eval suite</li>
+        <li><b>~60k lines · 400+ automated tests</b> (pytest, Node and Playwright E2E) · 13 Postgres migrations · 9 verified build phases</li>
+      </ul>
+      <sub><code>TypeScript</code> <code>Express</code> <code>FastAPI</code> <code>Supabase</code> <code>Gemini</code> <code>LightGBM</code> <code>React</code> · <a href="https://github.com/architjoke/University-Living-MVP"><b>Repo →</b></a></sub>
+    </td>
+  </tr>
+</table>
+
+<table>
+  <tr>
     <td width="50%" valign="top">
       <h3>🎓 CMA Assessment Engine</h3>
       <sub><b>Question bank + mock-test system · US CMA SaaS platform · MSG Technologies</b></sub>
@@ -77,19 +100,19 @@ Turns vector-PDF engineering drawings into ready-to-submit PPAP documents.
         <li>Timed mock exams with a timer, mark-for-review, randomization and <b>auto-submit</b></li>
         <li><b>Server-side scoring</b> and idempotent submission, so retries never double-score</li>
       </ul>
-      <sub><code>Node.js</code> <code>TypeScript</code> <code>Express</code> <code>PostgreSQL</code> <code>REST</code></sub>
+      <sub><code>Node.js</code> <code>TypeScript</code> <code>Express</code> <code>PostgreSQL</code> <code>REST</code> · <a href="https://github.com/architjoke/Quiz-Module"><b>Repo →</b></a></sub>
     </td>
     <td width="50%" valign="top">
       <h3>🛣️ AI Road Inspection System</h3>
-      <sub><b>Computer vision + GIS · Team project</b></sub>
-      <p>Municipal platform that finds cracks and potholes, proves repairs happened, and prioritises what to fix first.</p>
+      <sub><b>Computer vision + GIS · municipal platform · team project, main contributor</b></sub>
+      <p>Field workers photograph roads; the system finds potholes and cracks, sizes them, prices the repair and proves the fix happened.</p>
       <ul>
-        <li><b>YOLOv8</b> detection on RDD2022 classes (longitudinal, transverse and alligator cracks, potholes)</li>
-        <li>OpenCV <b>ORB + RANSAC</b> alignment and <b>SSIM</b> before/after repair verification</li>
-        <li>Live camera + GPS field capture, GIS dashboards, severity and priority scoring</li>
-        <li>PDF, Excel and CSV inspection report export</li>
+        <li>Full workflow: <b>capture → AI analysis → review → repair → verify → report</b>, with access control per role and per municipality</li>
+        <li><b>YOLO</b> detection trained on India-only RDD2022 data, size + severity + cost estimation, background analysis workers</li>
+        <li>Before/after repair verification with <b>OpenCV</b> alignment; GPS trust checks and ward polygons on <b>PostGIS</b> maps</li>
+        <li><b>~32k lines · 220+ tests</b> (unit, integration, E2E) · 68 pages + JSON API endpoints · PDF / Excel / CSV export</li>
       </ul>
-      <sub><code>Flask</code> <code>YOLOv8</code> <code>OpenCV</code> <code>PostGIS</code> <code>Leaflet.js</code> · <a href="https://github.com/MSG-Technologies/AI-Road-Inspection"><b>Repo →</b></a></sub>
+      <sub><code>Flask</code> <code>YOLO</code> <code>OpenCV</code> <code>PostGIS</code> <code>SQLAlchemy</code> <code>Leaflet.js</code> · <a href="https://github.com/architjoke/Road-Inspection"><b>Repo →</b></a></sub>
     </td>
   </tr>
   <tr>
@@ -134,7 +157,7 @@ stateDiagram-v2
 
 </details>
 
-**More builds:** 🤖 **Ace-Agent**, a job-application automation agent &nbsp;·&nbsp; 💬 **Another U**, a privacy-first avatar social platform backend with real-time WebSocket voice &nbsp;·&nbsp; ⚡ **CarbonX**, a 24-hour hackathon MVP in a stack I'd never touched before
+**More builds:** 🤖 **Ace-Agent**, a job-application automation agent &nbsp;·&nbsp; 💬 **Another U**, a privacy-first avatar social platform backend with real-time WebSocket voice &nbsp;·&nbsp; ⚡ [**CarbonX**](https://github.com/architjoke/carbonx-tokenized-carbon-credits), a 24-hour hackathon MVP in a stack I'd never touched before &nbsp;·&nbsp; 🎬 [**Video platform backend**](https://github.com/architjoke/Javascript-Backend-Learning-Project), Express + MongoDB with JWT auth and Cloudinary uploads
 
 ## 🤖 AI-Native Workflow
 

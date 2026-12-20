@@ -98,12 +98,14 @@ def levels(counts):
     return lv
 
 
-def render_skyline(weeks, extra, updated):
+def render_skyline(weeks, extra, updated, layout="desktop"):
     """
     weeks: list of weeks, each a list of (iso_date, count, weekday 0=Sun).
     extra: dict with year, year_total, all_time (optional).
+    layout: "desktop" (900x440, wide) or "mobile" (480 wide, stacked, bigger text).
     """
-    W, H = 900, 440
+    mobile = layout == "mobile"
+    W, H = (480, 910) if mobile else (900, 440)
     a, b = 10.0, 5.6          # half tile width / height
     X0, Y0 = 118, 92          # screen position of week 0, Sunday
     MAXH = 64
@@ -173,19 +175,20 @@ def render_skyline(weeks, extra, updated):
     best_lbl = "—"
     if st["best_date"] and st["best_count"]:
         best_lbl = f'{st["best_count"]}'
-    px, py = 575, 26
+    px, py, pw = (20, 400, 440) if mobile else (575, 26, 300)
+    c2 = px + pw // 2 + 10
     panel = f'''<g class="panel">
-    <rect x="{px + 8}" y="{py + 8}" width="300" height="214" rx="18" fill="#000" opacity=".35"/>
-    <rect x="{px}" y="{py}" width="300" height="214" rx="18" fill="url(#glass)" stroke="#1f4152"/>
+    <rect x="{px + 8}" y="{py + 8}" width="{pw}" height="214" rx="18" fill="#000" opacity=".35"/>
+    <rect x="{px}" y="{py}" width="{pw}" height="214" rx="18" fill="url(#glass)" stroke="#1f4152"/>
     <rect x="{px + 24}" y="{py}" width="120" height="3" rx="1.5" fill="url(#bar)"/>
     <text x="{px + 24}" y="{py + 32}" class="cap">CONTRIBUTIONS IN {esc(year or "")}</text>
     <text x="{px + 24}" y="{py + 78}" class="big" filter="url(#soft)">{fmt(year_total)}</text>
-    <text x="{px + 276}" y="{py + 78}" text-anchor="end" class="sl">{"all-time " + fmt(all_time) if all_time else ""}</text>
-    <line x1="{px + 24}" y1="{py + 98}" x2="{px + 276}" y2="{py + 98}" stroke="#1f4152"/>
+    <text x="{px + pw - 24}" y="{py + 78}" text-anchor="end" class="sl">{"all-time " + fmt(all_time) if all_time else ""}</text>
+    <line x1="{px + 24}" y1="{py + 98}" x2="{px + pw - 24}" y2="{py + 98}" stroke="#1f4152"/>
     {stat(px + 24, py + 128, plural(st["current"], "day"), "current streak")}
-    {stat(px + 160, py + 128, plural(st["longest"], "day"), "longest streak")}
+    {stat(c2, py + 128, plural(st["longest"], "day"), "longest streak")}
     {stat(px + 24, py + 178, best_lbl, "best single day")}
-    {stat(px + 160, py + 178, st["busiest"], "most active on")}
+    {stat(c2, py + 178, st["busiest"], "most active on")}
   </g>'''
 
     bd = extra.get("breakdown") or {}
@@ -196,23 +199,28 @@ def render_skyline(weeks, extra, updated):
     items = [t for t in items if t[0] != "Private repos" or t[1]]
     if any(v for _, v in items):
         top = max(v for _, v in items) or 1
-        bx, by = 650, 250
+        bx, by, bw = (20, 634, 440) if mobile else (650, 250, 226)
+        step = 31 if mobile else 25
         rows = []
         for i, (lbl, v) in enumerate(items):
-            y = by + 44 + i * 25
-            wbar = 4 + 120 * v / top
+            y = by + 44 + i * step
+            wbar = 4 + (bw - 106) * v / top
             rows.append(
                 f'<text x="{bx + 20}" y="{y}" class="sl">{lbl}</text>'
-                f'<rect x="{bx + 20}" y="{y + 5}" width="124" height="5" rx="2.5" fill="#132638"/>'
+                f'<rect x="{bx + 20}" y="{y + 5}" width="{bw - 102}" height="5" rx="2.5" fill="#132638"/>'
                 f'<rect x="{bx + 20}" y="{y + 5}" width="{wbar:.1f}" height="5" rx="2.5" fill="url(#bar)" class="fillbar" style="animation-delay:{.6 + i * .15:.2f}s"/>'
-                f'<text x="{bx + 206}" y="{y + 9}" text-anchor="end" class="bv">{fmt(v)}</text>'
+                f'<text x="{bx + bw - 20}" y="{y + 9}" text-anchor="end" class="bv">{fmt(v)}</text>'
             )
         breakdown = f'''<g class="panel" style="animation-delay:.6s">
-    <rect x="{bx}" y="{by}" width="226" height="{38 + len(items) * 25}" rx="16" fill="url(#glass)" stroke="#1f4152"/>
+    <rect x="{bx}" y="{by}" width="{bw}" height="{38 + len(items) * step}" rx="16" fill="url(#glass)" stroke="#1f4152"/>
     <text x="{bx + 20}" y="{by + 26}" class="cap">{esc(year or "")} BREAKDOWN</text>
     {"".join(rows)}
   </g>'''
 
+    city_tf = "translate(-8,62) scale(.75)" if mobile else "translate(0,0)"
+    tx, ty = (24, 36) if mobile else (40, H - 104)
+    mobile_css = (".h{font-size:24px}.s{font-size:14px}.sl{font-size:14px}.cap{font-size:13px}"
+                  ".sv{font-size:24px}.big{font-size:54px}.bv{font-size:16px}.m{font-size:12px}") if mobile else ""
     legend = "".join(
         f'<g transform="translate({60 + i * 22},{H - 34})">{prism(0, 0, 8, 4.5, 3 + i * 3, c)}</g>'
         for i, c in enumerate(RAMP)
@@ -251,18 +259,21 @@ def render_skyline(weeks, extra, updated):
     .h{{font-size:20px;font-weight:800;fill:#e2e8f0}}
     .s{{font-size:12px;fill:#7b8ea3}}
     .mono{{font-family:{MONO}}}
+    {mobile_css}
   </style>
   <g clip-path="url(#clip)">
     <rect width="{W}" height="{H}" fill="url(#bg)"/>
     <rect width="{W}" height="{H}" fill="url(#floor)"/>
     <rect width="{W}" height="{H}" fill="url(#g2)"/>
+    <g transform="{city_tf}">
     {"".join(towers)}
     {"".join(months)}
     {pin}
+    </g>
     {panel}
     {breakdown}
-    <text x="40" y="{H - 104}" class="h">Contribution skyline</text>
-    <text x="40" y="{H - 84}" class="s">{fmt(st["total"])} contributions · {st["active_days"]} active days · last 12 months</text>
+    <text x="{tx}" y="{ty}" class="h">Contribution skyline</text>
+    <text x="{tx}" y="{ty + 22}" class="s">{fmt(st["total"])} contributions · {st["active_days"]} active days · last 12 months</text>
     <text x="40" y="{H - 52}" class="s">less</text>
     {legend}
     <text x="174" y="{H - 52}" class="s">more</text>
@@ -278,13 +289,15 @@ def render_skyline(weeks, extra, updated):
 # 3D stat tiles
 # ---------------------------------------------------------------------------
 
-def render_stats_strip(tiles, updated):
-    W, H = 900, 186
+def render_stats_strip(tiles, updated, layout="desktop"):
+    mobile = layout == "mobile"
+    W, H = (480, 350) if mobile else (900, 186)
     w, h, d, gap = 128, 120, 11, 20
+    cols = 3 if mobile else 6
     parts = []
     for i, (value, l1, l2) in enumerate(tiles):
-        x = 4 + i * (w + gap)
-        y = 32
+        x = (14 + (i % cols) * (w + 22)) if mobile else (4 + i * (w + gap))
+        y = 32 + (i // cols) * (h + 34)
         cx = x + w / 2
         top = pts((x, y), (x + d, y - d), (x + w + d, y - d), (x + w, y))
         side = pts((x + w, y), (x + w + d, y - d), (x + w + d, y + h - d), (x + w, y + h))
@@ -307,7 +320,7 @@ def render_stats_strip(tiles, updated):
   </defs>
   <style>
     .n{{font-size:34px;font-weight:800;fill:url(#g)}}
-    .l{{font-size:11.5px;fill:#94a3b8;letter-spacing:.3px}}
+    .l{{font-size:{12 if mobile else 11.5}px;fill:#94a3b8;letter-spacing:.2px}}
     .t{{animation:rise .8s ease-out both}}
     @keyframes rise{{from{{opacity:0;transform:translateY(12px)}}to{{opacity:1;transform:none}}}}
     .f{{animation:fl 4.4s ease-in-out infinite}}
@@ -316,8 +329,8 @@ def render_stats_strip(tiles, updated):
     @keyframes pu{{0%,100%{{opacity:.35}}50%{{opacity:1}}}}
   </style>
 {chr(10).join(parts)}
-  <circle class="live" cx="356" cy="{H - 7}" r="3" fill="#22c55e"/>
-  <text x="366" y="{H - 3}" font-size="11" fill="#64748b">live stats · updated {esc(updated)}</text>
+  <circle class="live" cx="{W / 2 - 94}" cy="{H - 7}" r="3" fill="#22c55e"/>
+  <text x="{W / 2 - 84}" y="{H - 3}" font-size="11" fill="#64748b">live stats · updated {esc(updated)}</text>
 </svg>
 '''
 
