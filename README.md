@@ -62,13 +62,13 @@ I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own th
 </div>
 
 <!--ACTIVITY:START-->
-<p align="center"><sub><b>2026 so far:</b> 166 commits · 18 pull requests</sub></p>
+<p align="center"><sub><b>2026 so far:</b> 173 commits · 18 pull requests</sub></p>
 
 | Where I committed most this year | Language | Commits |
 |:--|:--:|:--:|
 | [Road-Inspection](https://github.com/architjoke/Road-Inspection) | Python | **31** |
+| [portfolio](https://github.com/architjoke/portfolio) | JavaScript | **17** |
 | [Javascript-Backend-Learning-Project](https://github.com/architjoke/Javascript-Backend-Learning-Project) | JavaScript | **15** |
-| [University-Living-MVP](https://github.com/architjoke/University-Living-MVP) | TypeScript | **13** |
 <!--ACTIVITY:END-->
 
 <p align="center"><sub>🤖 Rebuilt every 6 hours by a GitHub Action from the GitHub and LeetCode APIs, private contributions included.</sub></p>

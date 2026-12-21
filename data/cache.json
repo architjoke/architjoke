@@ -1,16 +1,16 @@
 {
  "values": {
   "leetcode": 271,
-  "contributions": 196,
+  "contributions": 203,
   "merged_prs": 3,
   "leetcode_split": [
    108,
    144,
    19
   ],
-  "all_time": 211,
+  "all_time": 218,
   "breakdown": {
-   "commits": 166,
+   "commits": 173,
    "prs": 18,
    "reviews": 0,
    "issues": 0,
@@ -1944,7 +1944,7 @@
     ],
     [
      "2026-12-21",
-     2,
+     9,
      1
     ]
    ]
@@ -1952,17 +1952,17 @@
   "languages": [
    [
     "TypeScript",
-    52.7,
+    49.9,
     "#3178c6"
    ],
    [
     "Python",
-    40.7,
+    39.1,
     "#3572A5"
    ],
    [
     "JavaScript",
-    5.9,
+    10.3,
     "#f1e05a"
    ],
    [
@@ -1980,18 +1980,18 @@
     "commits": 31
    },
    {
+    "name": "architjoke/portfolio",
+    "url": "https://github.com/architjoke/portfolio",
+    "private": false,
+    "lang": "JavaScript",
+    "commits": 17
+   },
+   {
     "name": "architjoke/Javascript-Backend-Learning-Project",
     "url": "https://github.com/architjoke/Javascript-Backend-Learning-Project",
     "private": false,
     "lang": "JavaScript",
     "commits": 15
-   },
-   {
-    "name": "architjoke/University-Living-MVP",
-    "url": "https://github.com/architjoke/University-Living-MVP",
-    "private": false,
-    "lang": "TypeScript",
-    "commits": 13
    }
   ],
   "leetcode_totals": [
