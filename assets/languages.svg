@@ -17,7 +17,7 @@
     <rect width="900" height="310" fill="url(#bg)"/>
     <rect width="900" height="310" fill="url(#spot)"/>
     <text x="40" y="40" class="h">LANGUAGES I SHIP IN</text>
-    <text x="860" y="40" text-anchor="end" class="s">by code size across my repositories · updated 21 Dec 2026</text>
+    <text x="860" y="40" text-anchor="end" class="s">by code size across my repositories · updated 22 Dec 2026</text>
     <polygon points="60.0,244.0 82.0,222.0 860.0,222.0 842.0,244.0" fill="#10202f" stroke="#1f4152"/>
   <g class="b" style="animation-delay:0.00s">
     <polygon points="210.0,102.0 226.0,86.0 226.0,224.0 210.0,240.0" fill="#163659"/>

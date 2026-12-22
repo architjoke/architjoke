@@ -68,7 +68,7 @@
     <line x1="776" y1="40" x2="776" y2="210" stroke="#d3dee6"/>
     <text x="830" y="96" text-anchor="middle" class="rv">163</text><text x="830" y="116" text-anchor="middle" class="rl">medium + hard</text><text x="830" y="166" text-anchor="middle" class="rv">60%</text><text x="830" y="186" text-anchor="middle" class="rl">of my solves</text>
     <circle cx="364" cy="224" r="3" fill="#22c55e"><animate attributeName="opacity" values=".35;1;.35" dur="2s" repeatCount="indefinite"/></circle>
-    <text x="374" y="228" class="s mono" font-size="10">auto-updated 21 Dec 2026</text>
+    <text x="374" y="228" class="s mono" font-size="10">auto-updated 22 Dec 2026</text>
   </g>
   <rect x="1" y="1" width="898" height="248" rx="22" fill="none" stroke="#cbd5e1" stroke-width="2"/>
 </svg>
