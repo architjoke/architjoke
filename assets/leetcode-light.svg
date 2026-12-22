@@ -55,7 +55,7 @@
       </g>
     </g><g class="row" style="animation-delay:0.50s">
       <text x="360" y="170" class="dn" fill="#ef4743">Hard</text>
-      <text x="747" y="170" text-anchor="end" class="dv">19<tspan class="dt"> / 1,003</tspan></text>
+      <text x="747" y="170" text-anchor="end" class="dv">19<tspan class="dt"> / 1,004</tspan></text>
       <polygon points="360,180 367,173 747,173 740,180" fill="#e6edf3"/>
       <rect x="360" y="180" width="380" height="14" fill="#e2e8f0"/>
       <polygon points="740,180 747,173 747,187 740,194" fill="#f1f5f9"/>
