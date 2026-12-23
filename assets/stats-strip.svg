@@ -41,7 +41,7 @@
     <polygon points="300.0,32.0 311.0,21.0 439.0,21.0 428.0,32.0" fill="#1b5b57"/>
     <rect x="300" y="32" width="128" height="120" rx="3" fill="url(#card)" stroke="#1f4a55"/>
     <rect x="314" y="32" width="100" height="3" rx="1.5" fill="url(#bar)"/>
-    <text x="364.0" y="94" text-anchor="middle" class="n" filter="url(#glow)">216</text>
+    <text x="364.0" y="94" text-anchor="middle" class="n" filter="url(#glow)">218</text>
     <text x="364.0" y="118" text-anchor="middle" class="l">contributions in 2026</text>
     <text x="364.0" y="135" text-anchor="middle" class="l">incl. private work</text>
   </g></g>
