@@ -1,16 +1,16 @@
 {
  "values": {
   "leetcode": 271,
-  "contributions": 210,
+  "contributions": 216,
   "merged_prs": 3,
   "leetcode_split": [
    108,
    144,
    19
   ],
-  "all_time": 225,
+  "all_time": 231,
   "breakdown": {
-   "commits": 180,
+   "commits": 186,
    "prs": 18,
    "reviews": 0,
    "issues": 0,
@@ -1944,7 +1944,7 @@
     ],
     [
      "2026-12-23",
-     0,
+     6,
      3
     ]
    ]
@@ -1952,17 +1952,17 @@
   "languages": [
    [
     "TypeScript",
-    47.2,
+    46.7,
     "#3178c6"
    ],
    [
     "Python",
-    37.3,
+    37.4,
     "#3572A5"
    ],
    [
     "JavaScript",
-    14.9,
+    15.3,
     "#f1e05a"
    ],
    [
@@ -1984,7 +1984,7 @@
     "url": "https://github.com/architjoke/portfolio",
     "private": false,
     "lang": "JavaScript",
-    "commits": 24
+    "commits": 28
    },
    {
     "name": "architjoke/Javascript-Backend-Learning-Project",
@@ -1999,7 +1999,7 @@
    2166,
    1004
   ],
-  "leetcode_rank": 611694,
+  "leetcode_rank": 611977,
   "projects": {
    "architjoke/University-Living-MVP": {
     "pushed": "2026-12-13T11:15:33Z",
