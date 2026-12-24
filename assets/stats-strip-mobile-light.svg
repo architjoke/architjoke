@@ -41,7 +41,7 @@
     <polygon points="314.0,32.0 325.0,21.0 453.0,21.0 442.0,32.0" fill="#c8ede7"/>
     <rect x="314" y="32" width="128" height="120" rx="3" fill="url(#card)" stroke="#c4d4dc"/>
     <rect x="328" y="32" width="100" height="3" rx="1.5" fill="url(#bar)"/>
-    <text x="378.0" y="94" text-anchor="middle" class="n" filter="url(#glow)">218</text>
+    <text x="378.0" y="94" text-anchor="middle" class="n" filter="url(#glow)">219</text>
     <text x="378.0" y="118" text-anchor="middle" class="l">contributions in 2026</text>
     <text x="378.0" y="135" text-anchor="middle" class="l">incl. private work</text>
   </g></g>
@@ -76,5 +76,5 @@
     <text x="378.0" y="289" text-anchor="middle" class="l">Infosys Springboard</text>
   </g></g>
   <circle class="live" cx="146.0" cy="343" r="3" fill="#22c55e"/>
-  <text x="156.0" y="347" font-size="11" fill="#64748b">live stats · updated 23 Dec 2026</text>
+  <text x="156.0" y="347" font-size="11" fill="#64748b">live stats · updated 24 Dec 2026</text>
 </svg>
