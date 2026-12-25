@@ -62,13 +62,18 @@ I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own th
 </div>
 
 <!--ACTIVITY:START-->
-<p align="center"><sub><b>2026 so far:</b> 196 commits · 18 pull requests</sub></p>
+<div align="center">
 
-| Where I committed most this year | Language | Commits |
-|:--|:--:|:--:|
-| [Road-Inspection](https://github.com/architjoke/Road-Inspection) | Python | **31** |
-| [portfolio](https://github.com/architjoke/portfolio) | JavaScript | **28** |
-| [Javascript-Backend-Learning-Project](https://github.com/architjoke/Javascript-Backend-Learning-Project) | JavaScript | **15** |
+<picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/activity/summary-mobile-light.svg" /><source media="(max-width: 700px)" srcset="./assets/activity/summary-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/activity/summary-light.svg" /><img src="./assets/activity/summary.svg" alt="198 commits in 2026" width="100%" /></picture>
+<a href="https://github.com/architjoke/Road-Inspection"><picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/activity/row-1-mobile-light.svg" /><source media="(max-width: 700px)" srcset="./assets/activity/row-1-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/activity/row-1-light.svg" /><img src="./assets/activity/row-1.svg" alt="Road-Inspection: 31 commits" width="100%" /></picture></a>
+<a href="https://github.com/architjoke/portfolio"><picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/activity/row-2-mobile-light.svg" /><source media="(max-width: 700px)" srcset="./assets/activity/row-2-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/activity/row-2-light.svg" /><img src="./assets/activity/row-2.svg" alt="portfolio: 28 commits" width="100%" /></picture></a>
+<a href="https://github.com/architjoke/Javascript-Backend-Learning-Project"><picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/activity/row-3-mobile-light.svg" /><source media="(max-width: 700px)" srcset="./assets/activity/row-3-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/activity/row-3-light.svg" /><img src="./assets/activity/row-3.svg" alt="Javascript-Backend-Learning-Project: 15 commits" width="100%" /></picture></a>
+<a href="https://github.com/architjoke/University-Living-MVP"><picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/activity/row-4-mobile-light.svg" /><source media="(max-width: 700px)" srcset="./assets/activity/row-4-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/activity/row-4-light.svg" /><img src="./assets/activity/row-4.svg" alt="University-Living-MVP: 13 commits" width="100%" /></picture></a>
+<a href="https://github.com/architjoke/architjoke"><picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/activity/row-5-mobile-light.svg" /><source media="(max-width: 700px)" srcset="./assets/activity/row-5-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/activity/row-5-light.svg" /><img src="./assets/activity/row-5.svg" alt="architjoke: 7 commits" width="100%" /></picture></a>
+<a href="https://github.com/architjoke?tab=repositories"><picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/activity/row-6-mobile-light.svg" /><source media="(max-width: 700px)" srcset="./assets/activity/row-6-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/activity/row-6-light.svg" /><img src="./assets/activity/row-6.svg" alt="3 more public repos: 9 commits" width="100%" /></picture></a>
+<picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="./assets/activity/row-7-mobile-light.svg" /><source media="(max-width: 700px)" srcset="./assets/activity/row-7-mobile.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/activity/row-7-light.svg" /><img src="./assets/activity/row-7.svg" alt="Private repositories: 95 commits" width="100%" /></picture>
+
+</div>
 <!--ACTIVITY:END-->
 
 <p align="center"><sub>🤖 Rebuilt every few hours by a GitHub Action from the GitHub and LeetCode APIs, private contributions included.</sub></p>
