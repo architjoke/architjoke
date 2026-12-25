@@ -23,21 +23,21 @@
     <polygon points="210.0,102.0 226.0,86.0 226.0,224.0 210.0,240.0" fill="#163659"/>
     <polygon points="140.0,102.0 156.0,86.0 226.0,86.0 210.0,102.0" fill="#3d96f8"/>
     <rect x="140.0" y="102.0" width="70.0" height="138.0" fill="url(#f0)"/>
-    <text x="183.0" y="77.0" text-anchor="middle" class="p">46.7%</text>
+    <text x="183.0" y="77.0" text-anchor="middle" class="p">46.5%</text>
   </g>
   <text x="175.0" y="266" text-anchor="middle" class="nm">TypeScript</text>
   <g class="b" style="animation-delay:0.12s">
-    <polygon points="400.0,126.7 416.0,110.7 416.0,224.0 400.0,240.0" fill="#18334a"/>
-    <polygon points="330.0,126.7 346.0,110.7 416.0,110.7 400.0,126.7" fill="#428ece"/>
-    <rect x="330.0" y="126.7" width="70.0" height="113.3" fill="url(#f1)"/>
-    <text x="373.0" y="101.7" text-anchor="middle" class="p">37.4%</text>
+    <polygon points="400.0,125.7 416.0,109.7 416.0,224.0 400.0,240.0" fill="#18334a"/>
+    <polygon points="330.0,125.7 346.0,109.7 416.0,109.7 400.0,125.7" fill="#428ece"/>
+    <rect x="330.0" y="125.7" width="70.0" height="114.3" fill="url(#f1)"/>
+    <text x="373.0" y="100.7" text-anchor="middle" class="p">37.6%</text>
   </g>
   <text x="365.0" y="266" text-anchor="middle" class="nm">Python</text>
   <g class="b" style="animation-delay:0.24s">
-    <polygon points="590.0,185.4 606.0,169.4 606.0,224.0 590.0,240.0" fill="#6c6528"/>
-    <polygon points="520.0,185.4 536.0,169.4 606.0,169.4 590.0,185.4" fill="#ffff70"/>
-    <rect x="520.0" y="185.4" width="70.0" height="54.6" fill="url(#f2)"/>
-    <text x="563.0" y="160.4" text-anchor="middle" class="p">15.3%</text>
+    <polygon points="590.0,185.2 606.0,169.2 606.0,224.0 590.0,240.0" fill="#6c6528"/>
+    <polygon points="520.0,185.2 536.0,169.2 606.0,169.2 590.0,185.2" fill="#ffff70"/>
+    <rect x="520.0" y="185.2" width="70.0" height="54.8" fill="url(#f2)"/>
+    <text x="563.0" y="160.2" text-anchor="middle" class="p">15.3%</text>
   </g>
   <text x="555.0" y="266" text-anchor="middle" class="nm">JavaScript</text>
   <g class="b" style="animation-delay:0.36s">
