@@ -71,7 +71,7 @@ I work AI-native: **Cursor**, **Claude** and friends do the typing, but I own th
 | [Javascript-Backend-Learning-Project](https://github.com/architjoke/Javascript-Backend-Learning-Project) | JavaScript | **15** |
 <!--ACTIVITY:END-->
 
-<p align="center"><sub>🤖 Rebuilt every 6 hours by a GitHub Action from the GitHub and LeetCode APIs, private contributions included.</sub></p>
+<p align="center"><sub>🤖 Rebuilt every few hours by a GitHub Action from the GitHub and LeetCode APIs, private contributions included.</sub></p>
 
 ## 🔥 Currently Building
 

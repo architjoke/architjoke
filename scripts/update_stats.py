@@ -6,6 +6,7 @@ Regenerates every live graphic in the profile README.
   assets/stats-strip.svg   3D stat tiles (LeetCode, contributions, manual values)
   assets/skyline.svg       3D contribution skyline, same numbers as the green graph
   assets/languages.svg     3D language bars from your repositories
+  assets/activity/         where this year's commits went: a summary card and one row per repo
   README.md                the block between <!--ACTIVITY:START--> and <!--ACTIVITY:END-->
 
 Data sources
@@ -14,6 +15,7 @@ Data sources
   LeetCode GraphQL                         -> problems solved
 Anything that fails keeps its last good value from data/cache.json.
 """
+import html
 import json
 import os
 import pathlib
@@ -25,6 +27,7 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import svg3d  # noqa: E402
 import svg3d_extra  # noqa: E402
+import svg3d_activity  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PROFILE = ROOT / "data" / "profile.json"
@@ -78,9 +81,9 @@ def github_data(user, token, use_viewer):
       pullRequests(states:MERGED){{totalCount}}
       rolling: contributionsCollection(from:$from,to:$to) {{ contributionYears {CAL_FIELDS} }}
       year: contributionsCollection(from:$yfrom,to:$to) {{ {CAL_FIELDS}
-        commitContributionsByRepository(maxRepositories:6) {{
+        commitContributionsByRepository(maxRepositories:100) {{
           repository {{ nameWithOwner url isPrivate description primaryLanguage {{ name }} }}
-          contributions {{ totalCount }} }} }}
+          contributions(first:100) {{ totalCount nodes {{ occurredAt commitCount }} }} }} }}
       repositories(first:100, ownerAffiliations:OWNER, isFork:false, orderBy:{{field:PUSHED_AT,direction:DESC}}) {{
         nodes {{ name isPrivate languages(first:10, orderBy:{{field:SIZE,direction:DESC}}) {{
           edges {{ size node {{ name color }} }} }} }} }}
@@ -120,16 +123,26 @@ def github_data(user, token, use_viewer):
     if other >= 0.5:
         langs.append(["Other", other, "#64748b"])
 
-    repos = [
-        {
+    # Private repos are only ever stored as one number. A token without the `repo`
+    # scope gets no entry for them at all, so count whatever the total still holds.
+    repos = []
+    for r in yr["commitContributionsByRepository"]:
+        if r["repository"]["isPrivate"]:
+            continue
+        months, last = [0] * 12, ""
+        for n in r["contributions"]["nodes"]:
+            months[int(n["occurredAt"][5:7]) - 1] += n["commitCount"]
+            last = max(last, n["occurredAt"][:10])
+        repos.append({
             "name": r["repository"]["nameWithOwner"],
             "url": r["repository"]["url"],
-            "private": r["repository"]["isPrivate"],
             "lang": (r["repository"]["primaryLanguage"] or {}).get("name"),
             "commits": r["contributions"]["totalCount"],
-        }
-        for r in yr["commitContributionsByRepository"]
-    ]
+            "months": months,
+            "last": last,
+        })
+    repos.sort(key=lambda r: -r["commits"])
+    private_commits = max(0, yr["totalCommitContributions"] - sum(r["commits"] for r in repos))
 
     return {
         "merged_prs": d["pullRequests"]["totalCount"],
@@ -145,6 +158,7 @@ def github_data(user, token, use_viewer):
         "weeks": weeks,
         "languages": langs,
         "repos": repos,
+        "private_commits": private_commits,
     }
 
 
@@ -202,27 +216,67 @@ def load_json(path, default):
         return default
 
 
-def activity_markdown(values, year):
+ROWS = 5  # public repos that get their own row
+
+
+def activity_cards(values, now, updated, accents):
+    """Write assets/activity/*.svg and return the README block that shows them."""
+    out = ASSETS / "activity"
+    out.mkdir(exist_ok=True)
     b = values.get("breakdown") or {}
+    repos = values.get("repos") or []
+    private = values.get("private_commits") or 0
+    top, rest = repos[:ROWS], repos[ROWS:]
+    other = sum(r["commits"] for r in rest)
+    total = sum(r["commits"] for r in repos) + private
+
+    colors = svg3d_activity.pick_colors(top, accents)
     rows = []
-    for r in values.get("repos") or []:
-        if r["private"]:
-            name = "🔒 Private client work"
-        else:
-            name = f'[{r["name"].split("/")[-1]}]({r["url"]})'
-        rows.append(f'| {name} | {r.get("lang") or "—"} | **{r["commits"]}** |')
-    lines = []
-    if b:
-        lines.append(
-            f'<p align="center"><sub><b>{year} so far:</b> '
-            + " · ".join(f"{b[k]} {label}" for k, label in (
-                ("commits", "commits"), ("prs", "pull requests"), ("reviews", "code reviews"),
-                ("issues", "issues"), ("private", "in private repos")) if b.get(k))
-            + "</sub></p>"
-        )
-    if rows:
-        lines += ["", "| Where I committed most this year | Language | Commits |", "|:--|:--:|:--:|", *rows]
-    return "\n".join(lines)
+    for r in top:
+        last = svg3d_activity.day(r.get("last") or "")
+        sub = " · ".join(t for t in (r.get("lang"), last and f"last commit {last}") if t)
+        rows.append({"title": r["name"].split("/")[-1], "sub": sub, "commits": r["commits"],
+                     "months": r.get("months"), "link": r["url"]})
+    segments = [(r["commits"], c) for r, c in zip(top, colors)]
+    if other:
+        segments.append((other, svg3d_activity.OTHER))
+        colors.append(svg3d_activity.OTHER)
+        merged = [sum(m) for m in zip(*(r.get("months") or [0] * 12 for r in rest))]
+        rows.append({"title": f"{len(rest)} more public repo" + ("" if len(rest) == 1 else "s"),
+                     "sub": "Everything else in the open",
+                     "commits": other, "months": merged,
+                     "link": f"https://github.com/{rest[0]['name'].split('/')[0]}?tab=repositories"})
+    if private:
+        segments.append((private, svg3d_activity.PRIVATE))
+        colors.append(svg3d_activity.PRIVATE)
+        rows.append({"title": "Private repositories", "sub": "Work that isn't public", "commits": private,
+                     "months": None, "link": None})
+    peak = max((n for r in rows for n in r["months"] or []), default=0)
+
+    files = {}
+    for suffix, layout in (("", "desktop"), ("-mobile", "mobile")):
+        files[f"summary{suffix}"] = svg3d_activity.render_summary(
+            now.year, total, b.get("prs", 0), len(repos), segments, updated, layout)
+        for i, (r, c) in enumerate(zip(rows, colors), 1):
+            files[f"row-{i}{suffix}"] = svg3d_activity.render_row(r, c, peak, total, now.month, layout)
+    for f in out.glob("*.svg"):  # rows from an earlier, longer list
+        if f.stem.removesuffix("-light") not in files:
+            f.unlink()
+    for name, svg in files.items():
+        (out / f"{name}.svg").write_text(svg)
+
+    def picture(name, alt):
+        src = f"./assets/activity/{name}"
+        return (f'<picture><source media="(max-width: 700px) and (prefers-color-scheme: light)" srcset="{src}-mobile-light.svg" />'
+                f'<source media="(max-width: 700px)" srcset="{src}-mobile.svg" />'
+                f'<source media="(prefers-color-scheme: light)" srcset="{src}-light.svg" />'
+                f'<img src="{src}.svg" alt="{html.escape(alt)}" width="100%" /></picture>')
+
+    lines = ['<div align="center">', "", picture("summary", f"{total} commits in {now.year}")]
+    for i, r in enumerate(rows, 1):
+        pic = picture(f"row-{i}", f'{r["title"]}: {r["commits"]} commits')
+        lines.append(f'<a href="{html.escape(r["link"])}">{pic}</a>' if r["link"] else pic)
+    return "\n".join([*lines, "", "</div>"])
 
 
 def update_readme_block(md):
@@ -330,13 +384,15 @@ def main():
     for p in projects:
         (cards / f'{p["slug"]}.svg').write_text(svg3d_extra.render_project_card(p, live.get(p["repo"])))
 
+    activity = activity_cards(values, now, updated, {p["repo"]: p["accent"] for p in projects if p.get("accent")})
+
     # Light-mode twin of every graphic (hand-made ones included)
-    for f in list(ASSETS.glob("*.svg")) + list(cards.glob("*.svg")):
+    for f in list(ASSETS.glob("*.svg")) + list(cards.glob("*.svg")) + list((ASSETS / "activity").glob("*.svg")):
         if f.stem.endswith("-light"):
             continue
         f.with_name(f"{f.stem}-light.svg").write_text(svg3d_extra.to_light(f.read_text()))
 
-    update_readme_block(activity_markdown(values, now.year))
+    update_readme_block(activity)
     print("done")
 
 
