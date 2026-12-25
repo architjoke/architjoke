@@ -223,7 +223,7 @@ stateDiagram-v2
 
 </details>
 
-**More builds:** 🤖 **Ace-Agent**, a job-application automation agent &nbsp;·&nbsp; 💬 **Another U**, a privacy-first avatar social platform backend with real-time WebSocket voice &nbsp;·&nbsp; ⚡ [**CarbonX**](https://github.com/architjoke/carbonx-tokenized-carbon-credits), a 24-hour hackathon MVP in a stack I'd never touched before &nbsp;·&nbsp; 🎬 [**Video platform backend**](https://github.com/architjoke/Javascript-Backend-Learning-Project), Express + MongoDB with JWT auth and Cloudinary uploads
+**More builds:** ⚡ [**CarbonX**](https://github.com/architjoke/carbonx-tokenized-carbon-credits), a 24-hour hackathon MVP in a stack I'd never touched before &nbsp;·&nbsp; 🎬 [**Video platform backend**](https://github.com/architjoke/Javascript-Backend-Learning-Project), Express + MongoDB with JWT auth and Cloudinary uploads
 
 ## 🤖 AI-Native Workflow
 
