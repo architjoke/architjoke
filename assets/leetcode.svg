@@ -33,7 +33,7 @@
     <text x="360" y="34" class="cap">LEETCODE · @architgupta147</text>
     <g class="row" style="animation-delay:0.20s">
       <text x="360" y="62" class="dn" fill="#00b8a3">Easy</text>
-      <text x="747" y="62" text-anchor="end" class="dv">108<tspan class="dt"> / 982</tspan></text>
+      <text x="747" y="62" text-anchor="end" class="dv">108<tspan class="dt"> / 983</tspan></text>
       <polygon points="360,72 367,65 747,65 740,72" fill="#10202f"/>
       <rect x="360" y="72" width="380" height="14" fill="#132638"/>
       <polygon points="740,72 747,65 747,79 740,86" fill="#0b1626"/>
@@ -44,7 +44,7 @@
       </g>
     </g><g class="row" style="animation-delay:0.35s">
       <text x="360" y="116" class="dn" fill="#ffc01e">Medium</text>
-      <text x="747" y="116" text-anchor="end" class="dv">144<tspan class="dt"> / 2,166</tspan></text>
+      <text x="747" y="116" text-anchor="end" class="dv">144<tspan class="dt"> / 2,168</tspan></text>
       <polygon points="360,126 367,119 747,119 740,126" fill="#10202f"/>
       <rect x="360" y="126" width="380" height="14" fill="#132638"/>
       <polygon points="740,126 747,119 747,133 740,140" fill="#0b1626"/>
@@ -55,7 +55,7 @@
       </g>
     </g><g class="row" style="animation-delay:0.50s">
       <text x="360" y="170" class="dn" fill="#ef4743">Hard</text>
-      <text x="747" y="170" text-anchor="end" class="dv">19<tspan class="dt"> / 1,004</tspan></text>
+      <text x="747" y="170" text-anchor="end" class="dv">19<tspan class="dt"> / 1,005</tspan></text>
       <polygon points="360,180 367,173 747,173 740,180" fill="#10202f"/>
       <rect x="360" y="180" width="380" height="14" fill="#132638"/>
       <polygon points="740,180 747,173 747,187 740,194" fill="#0b1626"/>
