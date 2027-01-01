@@ -1,7 +1,7 @@
 {
  "values": {
   "leetcode": 271,
-  "contributions": 237,
+  "contributions": 0,
   "merged_prs": 3,
   "leetcode_split": [
    108,
@@ -10,19 +10,14 @@
   ],
   "all_time": 252,
   "breakdown": {
-   "commits": 207,
-   "prs": 18,
+   "commits": 0,
+   "prs": 0,
    "reviews": 0,
    "issues": 0,
    "private": 0
   },
   "weeks": [
    [
-    [
-     "2026-01-01",
-     0,
-     4
-    ],
     [
      "2026-01-02",
      0,
@@ -1946,6 +1941,11 @@
      "2026-12-31",
      0,
      4
+    ],
+    [
+     "2027-01-01",
+     0,
+     5
     ]
    ]
   ],
@@ -1971,176 +1971,7 @@
     "#64748b"
    ]
   ],
-  "repos": [
-   {
-    "name": "architjoke/Road-Inspection",
-    "url": "https://github.com/architjoke/Road-Inspection",
-    "lang": "Python",
-    "commits": 31,
-    "months": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     25,
-     0,
-     6,
-     0
-    ],
-    "last": "2026-11-24"
-   },
-   {
-    "name": "architjoke/portfolio",
-    "url": "https://github.com/architjoke/portfolio",
-    "lang": "JavaScript",
-    "commits": 28,
-    "months": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     3,
-     0,
-     0,
-     0,
-     25
-    ],
-    "last": "2026-12-23"
-   },
-   {
-    "name": "architjoke/Javascript-Backend-Learning-Project",
-    "url": "https://github.com/architjoke/Javascript-Backend-Learning-Project",
-    "lang": "JavaScript",
-    "commits": 15,
-    "months": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     6,
-     7,
-     0,
-     2
-    ],
-    "last": "2026-12-20"
-   },
-   {
-    "name": "architjoke/University-Living-MVP",
-    "url": "https://github.com/architjoke/University-Living-MVP",
-    "lang": "TypeScript",
-    "commits": 13,
-    "months": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     13
-    ],
-    "last": "2026-12-13"
-   },
-   {
-    "name": "architjoke/architjoke",
-    "url": "https://github.com/architjoke/architjoke",
-    "lang": "Python",
-    "commits": 8,
-    "months": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     8
-    ],
-    "last": "2026-12-25"
-   },
-   {
-    "name": "architjoke/Quiz-Module",
-    "url": "https://github.com/architjoke/Quiz-Module",
-    "lang": "TypeScript",
-    "commits": 5,
-    "months": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     3,
-     2
-    ],
-    "last": "2026-12-20"
-   },
-   {
-    "name": "architjoke/carbonx-tokenized-carbon-credits",
-    "url": "https://github.com/architjoke/carbonx-tokenized-carbon-credits",
-    "lang": "JavaScript",
-    "commits": 3,
-    "months": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     3
-    ],
-    "last": "2026-12-20"
-   },
-   {
-    "name": "architjoke/earthquake-impact-app",
-    "url": "https://github.com/architjoke/earthquake-impact-app",
-    "lang": "Python",
-    "commits": 1,
-    "months": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1
-    ],
-    "last": "2026-12-20"
-   }
-  ],
+  "repos": [],
   "leetcode_totals": [
    983,
    2168,
@@ -2173,7 +2004,7 @@
     "commits": 5
    }
   },
-  "private_commits": 103
+  "private_commits": 0
  },
- "updated": "31 Dec 2026"
+ "updated": "01 Jan 2027"
 }

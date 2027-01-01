@@ -18,10 +18,10 @@
   </style>
   <g clip-path="url(#clip)">
     <rect width="900" height="158" fill="url(#bg)"/>
-    <text x="32" y="34" class="cap">WHERE MY COMMITS WENT</text><text x="32" y="66" class="big">207 commits in 2026</text><text x="868" y="66" text-anchor="end" class="s">18 pull requests · 8 public repos</text>
-    <g class="fx"><polygon points="448.0,92.0 456.0,84.0 868.0,84.0 860.0,92.0" fill="#788ba7"/><polygon points="860.0,92.0 868.0,84.0 868.0,104.0 860.0,112.0" fill="#3c4653"/><rect x="448.0" y="92.0" width="412.0" height="20.0" fill="#64748b"/><polygon points="412.0,92.0 420.0,84.0 456.0,84.0 448.0,92.0" fill="#b2c4de"/><polygon points="448.0,92.0 456.0,84.0 456.0,104.0 448.0,112.0" fill="#59626f"/><rect x="412.0" y="92.0" width="36.0" height="20.0" fill="#94a3b9"/><polygon points="380.0,92.0 388.0,84.0 420.0,84.0 412.0,92.0" fill="#c8a7ff"/><polygon points="412.0,92.0 420.0,84.0 420.0,104.0 412.0,112.0" fill="#645396"/><rect x="380.0" y="92.0" width="32.0" height="20.0" fill="#a78bfa"/><polygon points="328.0,92.0 336.0,84.0 388.0,84.0 380.0,92.0" fill="#36fee5"/><polygon points="380.0,92.0 388.0,84.0 388.0,104.0 380.0,112.0" fill="#1b7f73"/><rect x="328.0" y="92.0" width="52.0" height="20.0" fill="#14b8a6"/><polygon points="268.0,92.0 276.0,84.0 336.0,84.0 328.0,92.0" fill="#ff89da"/><polygon points="328.0,92.0 336.0,84.0 336.0,104.0 328.0,112.0" fill="#92446d"/><rect x="268.0" y="92.0" width="60.0" height="20.0" fill="#f472b6"/><polygon points="156.0,92.0 164.0,84.0 276.0,84.0 268.0,92.0" fill="#ffc626"/><polygon points="268.0,92.0 276.0,84.0 276.0,104.0 268.0,112.0" fill="#826313"/><rect x="156.0" y="92.0" width="112.0" height="20.0" fill="#d9a520"/><polygon points="32.0,92.0 40.0,84.0 164.0,84.0 156.0,92.0" fill="#43e3ff"/><polygon points="156.0,92.0 164.0,84.0 164.0,104.0 156.0,112.0" fill="#227195"/><rect x="32.0" y="92.0" width="124.0" height="20.0" fill="#38bdf8"/></g>
+    <text x="32" y="34" class="cap">WHERE MY COMMITS WENT</text><text x="32" y="66" class="big">0 commits in 2027</text><text x="868" y="66" text-anchor="end" class="s">The first commit of the year will show up here</text>
+    <g class="fx"><polygon points="32.0,92.0 40.0,84.0 868.0,84.0 860.0,92.0" fill="#e6edf3"/><polygon points="860.0,92.0 868.0,84.0 868.0,104.0 860.0,112.0" fill="#f1f5f9"/><rect x="32.0" y="92.0" width="828.0" height="20.0" fill="#e2e8f0"/></g>
     <circle cx="36" cy="138" r="3" fill="#22c55e"/>
-    <text x="47" y="142" class="u">auto-updated 31 Dec 2026</text>
+    <text x="47" y="142" class="u">auto-updated 01 Jan 2027</text>
   </g>
   <rect x="1" y="1" width="898" height="156" rx="17" fill="none" stroke="#cbd5e1" stroke-width="2"/>
 </svg>
